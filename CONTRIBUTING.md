@@ -75,7 +75,7 @@ CI `Tokens Build`는 커밋된 `dist/`가 빌드 결과와 다르면 실패합�
 ## 이슈 / PR
 
 - 제목은 `[Type] 내용` 양식입니다. 티켓이 있으면 티켓 키를 앞에 둡니다. (예: `[Docs] COMPONENT-01 button 명세`)
-- 허용 Type: `[Feat]` `[Fix]` `[Docs]` `[Style]` `[Refactor]` `[Test]` `[Chore]` `[Hotfix]`
+- 허용 Type: `[Feat]` `[Fix]` `[Docs]` `[Style]` `[Refactor]` `[Test]` `[Chore]` `[Hotfix]` `[Release]`(engineering-playbook `conventions/issue-pr.md` "제목")
 - `[Hotfix]`는 PR 제목·`hotfix/*` 브랜치에만 씁니다. 커밋 훅에는 `hotfix` type이 없으므로 커밋 메시지는 `fix: 설명 (#번호)`로 씁니다.
 - 작업 기준은 노션 WBS([`docs/wbs/`](./docs/wbs)는 사본)이고, GitHub 이슈는 노션 티켓과 1:1입니다.
 - 이슈·Milestone은 디자인 시스템 리드가 Phase를 시작할 때 그 Phase 것만 만들고 담당자를 배정합니다. 명세 담당과 AI 도구는 이슈·Milestone·라벨을 만들지 않습니다.
@@ -135,3 +135,14 @@ PR 본문 "상세 내용"에 아래를 확인했다고 적습니다.
 ## 라이선스
 
 기여한 내용은 [Apache-2.0](./LICENSE)으로 배포됩니다.
+
+## 협업 규칙
+
+브랜치·이슈·PR·리뷰는 engineering-playbook을 따른다.
+- 공통: conventions/issue-pr.md, conventions/git.md, conventions/code-review.md
+- 이 저장소의 차이: conventions/repos.md의 design-system 행
+- 이슈 생성: tools/new-issue.sh(필수 6값), PR은 Closes 1개
+- AI 도구 사용: conventions/ai-usage.md
+이 저장소 고유 규칙(여기에만 둠):
+- 커밋: `type: 설명 (#이슈번호)`, 훅 있음(`commit-msg`. `git config core.hooksPath .githooks`)
+- PR 저장소별 확인: 개인 정보 없음, 외부 자료 출처·라이선스
