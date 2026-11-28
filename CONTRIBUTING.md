@@ -79,14 +79,15 @@ CI `Tokens Build`는 커밋된 `dist/`가 빌드 결과와 다르면 실패합�
 - `[Hotfix]`는 PR 제목·`hotfix/*` 브랜치에만 씁니다. 커밋 훅에는 `hotfix` type이 없으므로 커밋 메시지는 `fix: 설명 (#번호)`로 씁니다.
 - 작업 기준은 노션 WBS([`docs/wbs/`](./docs/wbs)는 사본)이고, GitHub 이슈는 노션 티켓과 1:1입니다.
 - 이슈·Milestone은 디자인 시스템 리드가 Phase를 시작할 때 그 Phase 것만 만들고 담당자를 배정합니다. 명세 담당과 AI 도구는 이슈·Milestone·라벨을 만들지 않습니다.
+- 리드가 이슈를 만들 때도 engineering-playbook의 이슈 필수 6값(Assignee, 작업 종류 라벨, Type, Priority, 보드 편입, Project)을 모두 지정합니다. 명령줄·AI로 만들 때는 engineering-playbook 저장소의 `tools/new-issue.sh`를 씁니다(`conventions/issue-pr.md` "이슈").
 - 배정받은 이슈 번호를 커밋 메시지 `(#번호)`, PR 본문 `Issue Number`, 브랜치 이름에 씁니다. 번호가 없으면 커밋하지 말고 디자인 시스템 리드에게 요청합니다.
 - `home/components/`, `home/patterns/` 명세 추가·수정은 `docs`(제목 `[Docs]`)입니다. 토큰 이름·값이 함께 바뀌면 그 부분은 `feat`/`fix`로 따로 커밋합니다.
 
 ### 리뷰와 머지
 
 - 리뷰어는 PR 작성자가 직접 지정합니다. 후보는 `2nd-frontend` 팀원(작성자 제외)이고, 없으면 디자인 시스템 리드가 리뷰어가 됩니다.
-- 명세 PR은 작성자가 아닌 리뷰어 1명 이상의 승인(Approve)을 받은 뒤 머지합니다. 서버는 승인·CI 통과 없이도 머지할 수 있게 열려 있습니다. 작성자가 승인과 CI 통과를 확인한 뒤 직접 머지합니다.
-- 영업일 2일 안에 리뷰어가 없으면 작성자가 CodeRabbit(자동 리뷰 도구) 코멘트를 해소하고 아래 "명세 PR 점검"을 PR 본문에 적습니다. 이 경우 `status: review`까지만 올려 머지할 수 있습니다.
+- 명세 PR은 작성자가 아닌 리뷰어 1명 이상의 승인(Approve)을 받은 뒤 머지합니다. 룰셋이 승인 1명, `repo-rule-keeper`와 `CI` 통과를 필수로 요구합니다(engineering-playbook `conventions/repos.md` "룰셋 표준"). 작성자가 승인과 검사 통과를 확인한 뒤 직접 머지합니다.
+- 영업일 2일 안에 리뷰어가 없으면 작성자가 CodeRabbit(자동 리뷰 도구) 코멘트를 해소하고 아래 "명세 PR 점검"을 PR 본문에 적은 뒤 PO 팀에 머지를 요청합니다. PO 팀이 룰셋 우회로 머지하고 `우회 사유:` 댓글을 남기며, 리뷰어가 사후 리뷰합니다. 이 경우 `status: review`까지만 올립니다.
 - `stable`은 작성자가 아닌 사람의 승인 없이 올리지 않습니다.
 - GitHub의 draft PR은 CodeRabbit이 리뷰하지 않으므로 명세 검토 목적에는 쓰지 않습니다. 명세의 `status: draft`와는 다른 것입니다.
 

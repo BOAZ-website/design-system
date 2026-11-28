@@ -81,6 +81,7 @@
 
 - 작업 기준은 노션 WBS입니다(티켓 키 `REPO-`, `TOKEN-`, `COMPONENT-`, `PATTERN-`, `ADOPT-`). GitHub 이슈는 티켓과 1:1입니다.
 - Milestone과 이슈는 Phase를 시작할 때 디자인 시스템 리드(현재 인프라 담당)의 승인을 받고 그 Phase 것만 만듭니다. 구현 담당과 AI 도구는 직접 만들지 않습니다.
+- 리드가 이슈를 만들 때도 engineering-playbook의 이슈 필수 6값을 모두 지정합니다(`conventions/issue-pr.md` "이슈").
 
 ## 문서 작성 규칙
 
