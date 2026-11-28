@@ -81,6 +81,7 @@
 
 - 작업 기준은 노션 WBS입니다(티켓 키 `REPO-`, `TOKEN-`, `COMPONENT-`, `PATTERN-`, `ADOPT-`). GitHub 이슈는 티켓과 1:1입니다.
 - Milestone과 이슈는 Phase를 시작할 때 디자인 시스템 리드(현재 인프라 담당)의 승인을 받고 그 Phase 것만 만듭니다. 구현 담당과 AI 도구는 직접 만들지 않습니다.
+- 리드가 이슈를 만들 때도 engineering-playbook의 이슈 필수 6값을 모두 지정합니다(`conventions/issue-pr.md` "이슈").
 
 ## 문서 작성 규칙
 
@@ -98,3 +99,14 @@ Notion 문서, PR·이슈 본문, 저장소 안 문서(`docs/`, `home/components
 - 이 저장소는 공개이므로 Notion·Figma 링크는 적지 않습니다. 템플릿의 티켓 키 칸에 티켓 키(예: `COMPONENT-01`)만 적고, Figma는 노드 ID만 적습니다. 명세 PR의 "스크린샷 / 근거" 절에는 Figma 노드 ID와 대비 계산 결과만 적고 캡처는 넣지 않습니다.
 - 고치지 않는 것: 회의 발언 기록 원문, 외부 자료 인용, 코드 블록, 다른 문서가 링크하는 파일·폴더 이름
 - `docs/wbs/` 문서와 `home/components/`, `home/patterns/` 명세는 개조식 명사형 종결(`~함`, `~됨`)을 씁니다.
+
+## 협업 규칙
+
+브랜치·이슈·PR·리뷰는 engineering-playbook을 따른다.
+- 공통: conventions/issue-pr.md, conventions/git.md, conventions/code-review.md
+- 이 저장소의 차이: conventions/repos.md의 design-system 행
+- 이슈 생성: engineering-playbook 저장소의 tools/new-issue.sh(playbook을 클론해 실행, 필수 6값), PR은 Closes 1개
+- AI 도구 사용: conventions/ai-usage.md
+이 저장소 고유 규칙(여기에만 둠):
+- 커밋: `type: 설명 (#이슈번호)`, 훅 있음(`commit-msg`. `git config core.hooksPath .githooks`)
+- PR 저장소별 확인: 개인 정보 없음, 외부 자료 출처·라이선스
