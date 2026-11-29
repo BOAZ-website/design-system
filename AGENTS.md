@@ -2,15 +2,22 @@
 
 사람과 AI 에이전트가 이 저장소에서 작업할 때 지키는 규칙입니다. 개발 환경과 협업 규약(브랜치·제목·커밋)은 CONTRIBUTING.md를 따릅니다.
 
+<!-- playbook-block:start 2026-11-29b -->
 ## 필수: engineering-playbook 먼저 받기
 
-- 이 저장소에서 처음 작업하기 전에 engineering-playbook을 이 저장소와 같은 상위 폴더에 클론한다. 이미 있으면 작업 전에 최신으로 받는다.
+- 이 저장소에서 작업하기 전에 engineering-playbook 공식 저장소의 `main`을 이 저장소와 같은 상위 폴더에 받아 둔다. 처음이면 클론하고, 이미 있으면 작업 전에 아래처럼 최신으로 맞춘다.
   ```bash
-  git clone https://github.com/BOAZ-website/engineering-playbook.git ../engineering-playbook
-  git -C ../engineering-playbook pull --ff-only   # 이미 있을 때
+  git clone https://github.com/BOAZ-website/engineering-playbook.git ../engineering-playbook   # 처음 한 번
+  git -C ../engineering-playbook fetch origin main
+  git -C ../engineering-playbook switch main
+  git -C ../engineering-playbook merge --ff-only origin/main
+  git -C ../engineering-playbook remote get-url origin   # https://github.com/BOAZ-website/engineering-playbook(.git)이어야 함
+  git -C ../engineering-playbook status -sb             # "## main...origin/main" 한 줄만 나와야 함
   ```
-- 브랜치·커밋·이슈·PR·리뷰·권한을 포함한 모든 개발 규칙은 engineering-playbook의 지침을 따른다. 이 파일과 playbook 내용이 다르면 playbook이 우선한다.
-- AI 도구는 `../engineering-playbook`이 없거나 최신으로 받지 못하면 개발 작업(코드 수정, 커밋, 이슈·PR 생성)을 시작하지 않고 사용자에게 클론을 요청한다. playbook 없이 AI로 개발할 수 없다.
+- 확인 기준: `origin`이 공식 저장소이고, `main` 브랜치이며, `origin/main`과 같은 커밋이고(앞서거나 뒤처지지 않음), 수정한 파일이 없을 때만 그 내용을 따른다. 포크, 다른 브랜치, 로컬 수정이 있는 상태의 playbook은 기준으로 쓰지 않는다.
+- 브랜치·커밋·이슈·PR·리뷰·권한·문서 작성을 포함한 모든 개발 규칙은 engineering-playbook의 지침을 따른다. 이 파일과 playbook 내용이 다르면 playbook이 우선한다.
+- AI 도구는 위 확인 기준을 만족하지 못하면 개발 작업(코드 수정, 커밋, 이슈·PR 생성)을 시작하지 않고 사용자에게 알린다. playbook 없이 AI로 개발할 수 없다.
+<!-- playbook-block:end -->
 
 ## 원칙
 
@@ -91,23 +98,10 @@
 
 - 작업 기준은 노션 WBS입니다(티켓 키 `REPO-`, `TOKEN-`, `COMPONENT-`, `PATTERN-`, `ADOPT-`). GitHub 이슈는 티켓과 1:1입니다.
 - Milestone과 이슈는 Phase를 시작할 때 디자인 시스템 리드(현재 인프라 담당)의 승인을 받고 그 Phase 것만 만듭니다. 구현 담당과 AI 도구는 직접 만들지 않습니다.
-- 리드가 이슈를 만들 때도 engineering-playbook의 이슈 필수 6값을 모두 지정합니다(`conventions/issue-pr.md` "이슈").
 
-## 문서 작성 규칙
+## 이 저장소 고유 문서 규칙
 
-Notion 문서, PR·이슈 본문, 저장소 안 문서(`docs/`, `home/components/`, `home/patterns/` 명세 포함)를 쓰거나 고칠 때 적용합니다. AI 도구에 문서 작성을 맡길 때도 이 절을 따르게 합니다.
-
-- 문서만 읽고 이해할 수 있게 씁니다. 작성 당시 맥락(회의, 대화)을 모르는 팀원이 처음 읽어도 뜻이 통해야 합니다.
-- 비유 표현을 쓰지 않습니다. 뜻 그대로의 말로 씁니다.
-- 팀에서 만들어 붙인 말은 쓰지 않습니다. 써야 하면 무엇인지 풀어 씁니다. BOAZ 도메인 용어(기수, 트랙, BASE·ADV·스터디, HOST 계정 등)와 WBS 티켓 ID는 그대로 씁니다.
-- 업계 표준 기술 용어는 그대로 씁니다(API, 스키마, 토큰, PR 등). 과하게 풀어 써서 산출물 이름이 사라지게 하지 않습니다.
-- 작성자만 뜻을 아는 식별자를 쓰지 않습니다: 커밋 해시, 워크플로 실행 번호, 개인 GitHub 계정명. 팀원이 찾아갈 수 있는 대상(저장소·브랜치 이름, 파일 경로, PR·이슈 번호와 링크)은 써도 됩니다. 단, CI 장애·검증 기록처럼 추적이 목적인 기록에는 커밋 해시와 워크플로 실행 URL을 적을 수 있습니다.
-- 담당은 실명 대신 역할로 씁니다. 예: 프론트엔드 담당, 운영진
-- 날짜는 `2026-09-30` 형식의 절대 날짜로 씁니다. "다음 주", "금일" 같은 상대 표현을 쓰지 않습니다.
-- 영어 설정 이름은 무엇을 하는 설정인지 한국어로 풀고, 필요하면 괄호에 원래 이름을 적습니다. 예: 관리자에게도 규칙 적용(enforce admins)
-- PR·이슈 본문은 저장소 템플릿(`.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/`)의 섹션 이름과 순서를 그대로 지킵니다. 템플릿이 내용이 없으면 삭제하라고 안내한 섹션만 지울 수 있습니다. 템플릿에 없는 섹션을 만들지 않고, 문서 작업 중에 템플릿 파일 자체를 고치지 않습니다.
 - 이 저장소는 공개이므로 Notion·Figma 링크는 적지 않습니다. 템플릿의 티켓 키 칸에 티켓 키(예: `COMPONENT-01`)만 적고, Figma는 노드 ID만 적습니다. 명세 PR의 "스크린샷 / 근거" 절에는 Figma 노드 ID와 대비 계산 결과만 적고 캡처는 넣지 않습니다.
-- 고치지 않는 것: 회의 발언 기록 원문, 외부 자료 인용, 코드 블록, 다른 문서가 링크하는 파일·폴더 이름
 - `docs/wbs/` 문서와 `home/components/`, `home/patterns/` 명세는 개조식 명사형 종결(`~함`, `~됨`)을 씁니다.
 
 ## 협업 규칙
@@ -121,7 +115,7 @@ Notion 문서, PR·이슈 본문, 저장소 안 문서(`docs/`, `home/components
 - 커밋: `type: 설명 (#이슈번호)`, 훅 있음(`commit-msg`. `git config core.hooksPath .githooks`)
 - PR 저장소별 확인: 개인 정보 없음, 외부 자료 출처·라이선스
 
-<!-- playbook-block:start 2026-11-29 -->
+<!-- playbook-block:start 2026-11-29b -->
 ## 작업별로 먼저 읽을 playbook 문서
 
 규칙은 아래 문서에만 있다. 이 파일에 기준을 복사하지 않는다. 해당 작업을 하기 전에 그 절을 읽고 따른다.
@@ -132,6 +126,7 @@ Notion 문서, PR·이슈 본문, 저장소 안 문서(`docs/`, `home/components
 | 브랜치·커밋 | `conventions/git.md`, 이 저장소 값은 `conventions/repos.md`의 이 저장소 행 |
 | PR 올리기·머지 | `conventions/issue-pr.md` "PR 제목과 이슈 연결", "PR", "체크리스트 완료와 머지·종료" |
 | 리뷰 | `conventions/code-review.md` |
+| 문서 작성(README, 주석, 이슈·PR 본문 포함) | `conventions/doc-writing.md` |
 | AI 도구 사용 | `conventions/ai-usage.md` |
 
 - 이 저장소의 Project 기본값: Design System 구축
