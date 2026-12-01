@@ -14,7 +14,7 @@ home/src/ (React 컴포넌트)                                          ├─�
                                                                     └── index.js, styles.css  컴포넌트
 ```
 
-저장소는 공통 `core/`(글꼴)와 앱별 폴더 `home/`, `admin/`으로 나뉩니다. `admin/`은 지금 폴더만 있고, 내용은 이슈 #97에 따라 채웁니다([`admin/README.md`](./admin/README.md)).
+저장소는 공통 `core/`(글꼴)와 홈페이지 폴더 `home/`, 관리자 폴더 `admin/`으로 나뉩니다. 관리자 콘솔도 `home/` 토큰을 쓰므로 `admin/`은 비어 있고, 범위는 관리자 콘솔 오픈 뒤 정합니다([`admin/README.md`](./admin/README.md)).
 
 ```text
 core/tokens/font.json     공통 글꼴 (글꼴 스택, 굵기)
@@ -23,7 +23,7 @@ home/components/          홈페이지 컴포넌트 명세
 home/patterns/            홈페이지 패턴과 가이드라인
 home/docs/                홈페이지 디자인 참조
 home/src/                 홈페이지 React 컴포넌트
-admin/                    관리자 (tokens, components, patterns, src. 지금은 폴더만 있음)
+admin/                    관리자 콘솔 범위 결정 전까지 비워 둠
 ```
 
 ## Foundations
@@ -35,7 +35,7 @@ admin/                    관리자 (tokens, components, patterns, src. 지금�
 
 - [`home/components/`](./home/components) — 컴포넌트 명세 16종(`home/components/<id>.md`). 양식은 [`home/components/_template.md`](./home/components/_template.md)입니다.
 - [`home/patterns/`](./home/patterns) — 패턴·가이드라인: feedback, form, accessibility, voice & tone
-- `home/src/` — 명세를 구현한 React 컴포넌트. Phase 2(COMPONENT-17~26)에서 추가하며 첫 배포는 `v0.2.0`입니다. 할 일은 [`docs/wbs/30-component.md`](./docs/wbs/30-component.md) "구현" 절에 있습니다.
+- `home/src/` — 명세를 구현한 React 컴포넌트. Phase 2(COMPONENT-17~26)에서 추가하며 `v0.2.0`은 Button 우선으로 필요한 시점에 부분 릴리스하고, 나머지 P0 컴포넌트는 `v0.2.x` patch로 이어서 배포합니다. 할 일은 [`docs/wbs/30-component.md`](./docs/wbs/30-component.md) "구현" 절에 있습니다.
 
 ## Installation
 
@@ -47,7 +47,7 @@ npm install github:BOAZ-website/design-system#v0.1.1
 
 ## Usage
 
-아래 이름은 `v0.2.0`부터 씁니다. `v0.1.x`는 앱 이름 없이 `@boaz/design-system/tokens.css`, `@boaz/design-system/tailwind-theme.css`, `@boaz/design-system/tokens`를 씁니다.
+아래 이름은 컴포넌트가 처음 들어간 `v0.2.0`부터 씁니다. `v0.1.x`는 앱 이름 없이 `@boaz/design-system/tokens.css`, `@boaz/design-system/tailwind-theme.css`, `@boaz/design-system/tokens`를 씁니다.
 
 ```css
 @import "@boaz/design-system/home/tokens.css";          /* CSS 변수 */

@@ -13,7 +13,7 @@ figma:
   - "8103:17107"
 figma_verified: true
 tokens_version: v0.1.1
-owner: 디자인 시스템 리드
+owner: 해당 티켓 담당
 last_updated: 2026-10-30
 ---
 
@@ -319,6 +319,6 @@ rest는 상호작용이 없을 때의 모습임. focus-visible 칸은 rest 색�
 
 ## 11. 미확인
 
-- destructive 바탕에 `color.stroke.critical`, 글자에 `color.bg.canvas`를 쓰는 방식은 위험 채움 바탕 전용 시맨틱이 없어 택한 방식임. 전용 시맨틱(바탕·바탕 위 글자·hover·press) 추가 여부는 디자인 시스템 리드 판단(별도 이슈)
+- destructive 바탕에 `color.stroke.critical`, 글자에 `color.bg.canvas`를 쓰는 방식은 위험 채움 바탕 전용 시맨틱이 없어 택한 방식임. 전용 시맨틱(바탕·바탕 위 글자·hover·press) 추가 여부는 PM 판단(별도 이슈)
 - 관리자 `theme.css`가 `--boaz-color-bg-canvas`를 흰색으로 덮어쓰는지는 ADOPT-05에서 확정해야 함. 덮어쓰지 않으면 관리자 destructive 글자가 검정(#C92A2D 위 3.85)이 되어 일반 글자 기준 미달
 - 관리자 아이콘 전용 삭제 버튼(평소 회색, hover 빨강. `src/pages/content-faq/ui/FaqSection.tsx` `IconButton` `danger`, `src/pages/recruiting-manage/ui/RecruitmentManagePage.tsx` 5곳, `src/pages/system-accounts/ui/SystemAccountsPage.tsx`·`src/pages/content-reviews/ui/ReviewsSection.tsx`·`src/pages/content-curriculum/ui/CurriculumSection.tsx` 각 1곳)을 어떤 버튼 모양으로 옮길지 미정. 이 명세에 아이콘 전용 버튼 variant가 없음

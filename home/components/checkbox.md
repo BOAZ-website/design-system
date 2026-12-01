@@ -12,7 +12,7 @@ figma:
   - "4266:7631"
 figma_verified: true
 tokens_version: v0.1.1
-owner: 디자인 시스템 리드
+owner: 해당 티켓 담당
 last_updated: 2026-10-23
 ---
 

@@ -51,7 +51,7 @@
 
 | 규모 | 선행 | Phase | 대상 저장소 |
 | --- | --- | --- | --- |
-| 두 주 | ADOPT-01, COMPONENT-19~33(03-09~15는 COMPONENT-19~26이 들어간 `v0.2.0`, 03-16~21은 COMPONENT-27~33이 들어간 버전), 03-22·23은 PATTERN-02·04 | 4 | `BOAZ-website/frontend` |
+| 두 주 | ADOPT-01, COMPONENT-19~33(03-09~21은 해당 컴포넌트가 들어간 버전), 03-22·23은 PATTERN-02·04 | 4 | `BOAZ-website/frontend` |
 
 | 기능 ID | 기능 | 완료 확인 방법 |
 | --- | --- | --- |
@@ -80,7 +80,7 @@
 
 | 규모 | 선행 | Phase | 대상 저장소 |
 | --- | --- | --- | --- |
-| 하루이틀 | COMPONENT-25(`v0.2.0`), PATTERN-01 | 4 | `BOAZ-website/frontend` |
+| 하루이틀 | COMPONENT-25(Modal이 들어간 버전), PATTERN-01 | 4 | `BOAZ-website/frontend` |
 
 | 기능 ID | 기능 | 완료 확인 방법 |
 | --- | --- | --- |
@@ -136,7 +136,7 @@
 - 동작·접근성(키보드, 포커스, role): 같은 종류의 COMPONENT 명세가 `review` 이상이면 그 Accessibility 절을 따름
 - 해당 COMPONENT 명세가 아직 없으면: ADOPT-07 이슈에 정한 동작을 그 COMPONENT 명세 작성 때 입력으로 씀
 - 모달: 관리자 모달은 확인·입력용이라 `role="dialog"`를 씀. COMPONENT-07의 `alertdialog`를 따르지 않음
-- 충돌: 이 저장소와 `frontend_admin`의 결정이 충돌하면 디자인 시스템 리드가 정함
+- 충돌: 이 저장소와 `frontend_admin`의 결정이 충돌하면 PM이 정함
 
 | 규모 | 선행 | Phase | 대상 저장소 |
 | --- | --- | --- | --- |
