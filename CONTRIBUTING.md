@@ -22,8 +22,8 @@ BOAZ Design System에 기여하는 방법입니다. 토큰 이름 규칙, 명세
 | --- | --- |
 | PM | Phase 시작 승인, 이슈·Milestone 생성 승인, 서버 설정(권한·ruleset), 결정 충돌 판단, 릴리스 태그 승인, 토큰 이름 삭제·변경 승인 |
 | 릴리스를 맡은 Product Engineer | 릴리스 태그·Release(태그는 PM 승인) |
-| 구현 담당 | 맡은 구현 티켓(COMPONENT-17~33)의 컴포넌트 구현과 PR. 명세와 다른 점을 발견하면 명세 수정 이슈를 냄 |
-| 해당 티켓 담당(Product Engineer) | 명세 수정 이슈의 명세 작성과 PR, 명세 질문 응답. `status: stable` 전환은 PM 승인 후 |
+| 구현 담당 | 맡은 구현 티켓(COMPONENT-17~33)의 컴포넌트 구현과 PR. 명세와 다른 점을 발견하면 명세 수정 이슈를 PM에게 요청함 |
+| 해당 티켓 담당(Product Engineer) | 명세 수정 이슈의 명세 작성과 PR, 명세 질문 응답. `status: stable` 전환(전환 뒤 PM이 확인) |
 | 리뷰어 | 구현·명세 PR 검토·승인(작성자와 다른 사람) |
 
 ## 합류 체크리스트
@@ -87,7 +87,7 @@ CI `Tokens Build`는 커밋된 `dist/`가 빌드 결과와 다르면 실패합�
 
 - 리뷰어는 PR 작성자가 직접 지정합니다. 후보는 `2nd-frontend` 팀원(작성자 제외)이고, 없으면 PM이 대체 리뷰어를 정합니다.
 - 명세 PR은 작성자가 아닌 리뷰어 1명 이상의 승인(Approve)을 받은 뒤 머지합니다. 룰셋이 승인 1명, `repo-rule-keeper`와 `CI` 통과를 필수로 요구합니다(engineering-playbook `conventions/repos.md` "룰셋 표준"). 작성자가 승인과 검사 통과를 확인한 뒤 직접 머지합니다.
-- 영업일 2일 안에 리뷰어가 없으면 작성자가 CodeRabbit(자동 리뷰 도구) 코멘트를 해소하고 아래 "명세 PR 점검"을 PR 본문에 적은 뒤 PO 팀에 머지를 요청합니다. PO 팀이 룰셋 우회로 머지하고 `우회 사유:` 댓글을 남기며, 리뷰어가 사후 리뷰합니다. 이 경우 `status: review`까지만 올립니다.
+- 영업일 2일 안에 리뷰가 없으면 PM에게 알리고, PM이 정한 대체 리뷰어의 승인을 받아 머지합니다. 리뷰 지연은 룰셋 우회 사유가 아닙니다(우회는 engineering-playbook `conventions/repos.md` "룰셋 표준"의 기준만 따름). CodeRabbit(자동 리뷰 도구) 코멘트는 사람 승인을 대신하지 않습니다.
 - `stable`은 작성자가 아닌 사람의 승인 없이 올리지 않습니다.
 - GitHub의 draft PR은 CodeRabbit이 리뷰하지 않으므로 명세 검토 목적에는 쓰지 않습니다. 명세의 `status: draft`와는 다른 것입니다.
 

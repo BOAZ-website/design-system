@@ -83,8 +83,8 @@
 | --- | --- | --- | --- |
 | Phase 0 저장소·규칙 | 공개 저장소와 협업 규칙 | CI `Tokens Build` 통과, 이슈 #1·#4·#17~#21 종료 | REPO-00~05, REPO-08 (완료) |
 | Phase 1 파운데이션 | 토큰 v0.1 | 팔레트·시맨틱·타이포·radius·spacing 토큰과 dist 4종, `v0.1.0` 태그 | TOKEN-01~06, REPO-06 |
-| Phase 2 핵심 컴포넌트 | P0 명세 8종과 구현, v0.2 | `home/components/*.md` 8개 `status: review` 이상(완료, #50). 패키지 빌드·Storybook, P0 8종 컴포넌트 `dev` 머지. `v0.2.0` 태그는 Button 우선 부분 릴리스, 나머지 P0 컴포넌트는 `v0.2.x` patch(REPO-09) | COMPONENT-01~08(완료), COMPONENT-17~26, REPO-07 |
-| Phase 3 패턴·확장 | 패턴 4종, P1 명세 8종과 구현 7종 | `home/patterns/*.md` 4개, P1 8개 `review`(완료, #50·#71). P1 7종 컴포넌트 `dev` 머지, `v0.2.x` patch 태그 | PATTERN-01~04, COMPONENT-09~16(완료), COMPONENT-20~33, REPO-09 |
+| Phase 2 핵심 컴포넌트 | P0 명세 8종과 구현, v0.2 | `home/components/*.md` 8개 `status: review` 이상(완료, #50). 패키지 빌드·Storybook, P0 8종 컴포넌트 `dev` 머지. `v0.2.0` 태그는 Button 우선 부분 릴리스, 나머지 P0 컴포넌트(COMPONENT-20~26)는 Phase 3의 REPO-09에서 `v0.2.x` patch로 배포(Phase 2 종료를 막지 않음. REPO-09 이슈는 Phase 3 시작 때 만듦) | COMPONENT-01~08(완료), COMPONENT-17~26, REPO-07 |
+| Phase 3 패턴·확장 | 패턴 4종, P1 명세 8종과 구현 7종 | `home/patterns/*.md` 4개, P1 8개 `review`(완료, #50·#71). P1 7종 컴포넌트 `dev` 머지, `v0.2.x` patch 태그 | PATTERN-01~04, COMPONENT-09~16(완료), COMPONENT-27~33, REPO-09 |
 | Phase 4 앱 적용 | 두 앱이 토큰·컴포넌트 사용, 관리자 콘솔 화면 통일 | 각 앱 저장소 PR 머지 | ADOPT-01~07 |
 
 - Phase 2·3의 명세(COMPONENT·PATTERN)는 2026-10-22에 먼저 작성됨. 남은 Phase 2·3 작업은 이 명세를 입력으로 한 컴포넌트 구현(COMPONENT-17~33)이고 새로 합류한 프론트엔드 담당(구현 담당)이 맡음(2026-10-30 결정)
@@ -101,9 +101,9 @@ Phase 0·1(토큰)과 Phase 2·3의 명세(컴포넌트 16종·패턴 4종)는 2
 
 - 준비돼 있는 것: 토큰 `v0.1.1`, 명세 `home/components/`·`home/patterns/`, 명세·구현 할 일 `docs/wbs/30-component.md`, 앱별 할 일 `docs/wbs/50-adopt.md`, 작업 절차(`AGENTS.md`), 협업 규칙(`CONTRIBUTING.md`)
 - PM이 시작 전에 처리하는 것: Phase 2 Milestone과 구현 티켓 이슈 생성·담당자 배정, Figma 열람 권한 요청 창구
-- 구현 담당이 하는 것: 구현 티켓별 브랜치·PR. 명세와 다른 점을 발견하면 명세 수정 이슈를 먼저 냄
+- 구현 담당이 하는 것: 구현 티켓별 브랜치·PR. 명세와 다른 점을 발견하면 명세 수정 이슈를 먼저 PM에게 요청함
 - FE 팀이 하는 것: 앱 저장소에서 ADOPT 티켓별 이슈·PR
-- 해당 티켓 담당(Product Engineer)이 하는 것: 명세 질문 응답, 명세 수정, 앱 적용 후 해당 명세 `status: stable` 전환(PM 승인 후)
+- 해당 티켓 담당(Product Engineer)이 하는 것: 명세 질문 응답, 명세 수정, 앱 적용 후 해당 명세 `status: stable` 전환(전환 뒤 PM이 확인)
 - 릴리스를 맡은 Product Engineer가 하는 것: 릴리스 태그(PM 승인)
 
 | 구분 | 할 일 | 담당 |
@@ -113,7 +113,7 @@ Phase 0·1(토큰)과 Phase 2·3의 명세(컴포넌트 16종·패턴 4종)는 2
 | 진행 | 관리자 콘솔 토큰·값(ADOPT-02 → 05 → 06)은 2026-12 오픈 전 ADOPT-02·05 완료 | FE 팀 |
 | 진행 | frontend 토큰 연결(ADOPT-01) | FE 팀 |
 | 컴포넌트 릴리스 후 | 컴포넌트 교체(ADOPT-03·04·07), ADOPT-03·07 규모 재산정 | FE 팀 |
-| 완료 후 | 적용된 명세 `status: stable` 전환 | 해당 티켓 담당(PM 승인 후) |
+| 완료 후 | 적용된 명세 `status: stable` 전환 | 해당 티켓 담당(전환 뒤 PM이 확인) |
 
 ---
 
