@@ -75,7 +75,7 @@
 ## 원칙
 
 - 이 저장소는 **기준(토큰·명세)과 두 앱이 함께 쓰는 React 컴포넌트**를 만듭니다. 소비 앱(`frontend`, `frontend_admin`) 코드는 여기서 고치지 않고, 각 앱 저장소에 이슈를 따로 냅니다.
-- 원천은 `core/tokens/`(공통 글꼴), `home/tokens/`, `home/components/`와 `home/patterns/`(명세), `home/src/`(컴포넌트 코드)입니다. 관리자 디자인 시스템은 `admin/`에 같은 구성으로 둡니다. 지금은 폴더만 있고 내용은 이슈 #97에 따라 채웁니다. `home/`과 `admin/`은 `core/`만 참조하고 서로 참조하지 않습니다. `dist/`는 생성물이므로 직접 고치지 않습니다.
+- 원천은 `core/tokens/`(공통 글꼴), `home/tokens/`, `home/components/`와 `home/patterns/`(명세), `home/src/`(컴포넌트 코드)입니다. 관리자 콘솔도 `home/` 토큰을 쓰고 관리자 전용 값은 `frontend_admin`의 `theme.css`에 둡니다. `admin/`은 비어 있으며 범위는 관리자 콘솔 오픈 뒤 정합니다([`admin/README.md`](./admin/README.md)). `dist/`는 생성물이므로 직접 고치지 않습니다.
 - 공개 저장소입니다. 개인 정보(지원자 이름·이메일 등)·시크릿을 문서나 이미지에 넣지 않습니다. 외부 자료는 출처와 라이선스를 적습니다.
 
 ## 토큰 작업 절차
@@ -84,13 +84,13 @@
 2. `npm run build`로 `dist/`를 다시 만듭니다.
 3. 토큰 원본과 `dist/`를 같은 커밋에 넣습니다. CI `Tokens Build`가 둘이 다르면 실패시킵니다.
 4. 토큰을 참조하는 명세(`home/components/`, `home/patterns/`)가 있으면 함께 고칩니다.
-5. 컴포넌트 명세 작업 중 토큰에 없는 값이 나오면 명세에는 `raw:` 값으로 적고, 토큰 추가는 별도 이슈로 냅니다. 이름 삭제·변경도 별도 이슈로 디자인 시스템 리드 승인을 받습니다.
+5. 컴포넌트 명세 작업 중 토큰에 없는 값이 나오면 명세에는 `raw:` 값으로 적고, 토큰 추가는 별도 이슈로 PM에게 요청합니다. 이름 삭제·변경도 별도 이슈로 PM 승인을 받습니다.
 
 ## 명세 작업 절차
 
 `home/components/<id>.md` 컴포넌트 명세를 새로 쓸 때의 절차입니다.
 
-값의 우선순위: 라이브 사이트(`www.bigdataboaz.com`)에 있는 UI는 라이브 값, 라이브에 없는 UI는 Figma 값을 씁니다. 토큰과 다르면 토큰 이름이 아니라 `raw:` 값으로 적고 토큰 추가는 별도 이슈로 냅니다. 라이브에서 볼 수 없는 화면(모집 기간 밖 지원서 등)은 frontend 코드 값을 라이브 값으로 봅니다.
+값의 우선순위: 라이브 사이트(`www.bigdataboaz.com`)에 있는 UI는 라이브 값, 라이브에 없는 UI는 Figma 값을 씁니다. 토큰과 다르면 토큰 이름이 아니라 `raw:` 값으로 적고 토큰 추가는 별도 이슈로 PM에게 요청합니다. 라이브에서 볼 수 없는 화면(모집 기간 밖 지원서 등)은 frontend 코드 값을 라이브 값으로 봅니다.
 
 1. 배정받은 이슈 번호를 확인합니다. 없으면 커밋하지 않습니다(CONTRIBUTING.md "이슈 / PR").
 2. `home/components/_template.md`를 `home/components/<id>.md`로 복사해 채웁니다. 절 구성·표 열·표기 규칙은 템플릿을 그대로 둡니다.
@@ -103,7 +103,7 @@
 `home/src/components/<id>/` 컴포넌트를 구현할 때의 절차입니다. 파일 구성·스타일·접근성 규칙은 `docs/wbs/30-component.md` "구현 규칙"을 따릅니다.
 
 1. 배정받은 구현 티켓 이슈 번호를 확인합니다. 없으면 커밋하지 않습니다.
-2. `home/components/<id>.md` 명세를 먼저 읽습니다. 값·상태·동작·접근성은 명세가 기준입니다. 명세와 다르게 구현해야 할 이유가 생기면 구현 PR에서 바꾸지 말고 명세 수정 이슈를 먼저 냅니다.
+2. `home/components/<id>.md` 명세를 먼저 읽습니다. 값·상태·동작·접근성은 명세가 기준입니다. 명세와 다르게 구현해야 할 이유가 생기면 구현 PR에서 바꾸지 말고 명세 수정 이슈를 먼저 PM에게 요청합니다(이슈는 PM 승인으로 만듦).
 3. 값은 `var(--boaz-*)` 토큰 변수로만 씁니다. 명세의 `raw:` 값만 CSS에 직접 적습니다.
 4. 상태 조합별 story와 키보드·aria 테스트(`home/src/components/<id>/<Name>.test.tsx`, Vitest·Testing Library)를 함께 씁니다. story 규칙은 아래와 같습니다.
    - title은 `Components/<PascalName>`입니다. variant별 story와 모든 상태를 한 화면에 모은 `AllStates` story를 하나 둡니다.
@@ -144,13 +144,13 @@
 
 ## 릴리스
 
-- `dev` → `main` 머지 후 `package.json`의 `version`을 올리고 `vX.Y.Z` 태그를 겁니다. 소비 앱은 이 태그로 설치합니다. 릴리스는 디자인 시스템 리드가 합니다.
+- `dev` → `main` 머지 후 `package.json`의 `version`을 올리고 `vX.Y.Z` 태그를 겁니다. 소비 앱은 이 태그로 설치합니다. 릴리스는 릴리스를 맡은 Product Engineer가 하고 태그는 PM 승인을 받고 겁니다.
 - `v*` 태그는 한 번 걸면 삭제·이동할 수 없습니다(태그 보호 규칙). 태그 push 때 `Release Check`가 빌드·`dist/` 일치·version 일치를 검사하며, 실패하면 고친 뒤 patch 버전을 올려 새 태그를 겁니다.
 
 ## 이슈 / Milestone
 
-- 작업 기준은 노션 WBS입니다(티켓 키 `REPO-`, `TOKEN-`, `COMPONENT-`, `PATTERN-`, `ADOPT-`). GitHub 이슈는 티켓과 1:1입니다.
-- Milestone과 이슈는 Phase를 시작할 때 디자인 시스템 리드(현재 인프라 담당)의 승인을 받고 그 Phase 것만 만듭니다. 구현 담당과 AI 도구는 직접 만들지 않습니다.
+- 작업 기준(WBS·작업 정의서·명세)의 정본은 이 저장소 `docs/wbs/`와 명세입니다. Notion 작업 정의서·WBS는 이전 기록 사본이라 갱신하지 않습니다(티켓 키 `REPO-`, `TOKEN-`, `COMPONENT-`, `PATTERN-`, `ADOPT-`). GitHub 이슈는 티켓과 1:1입니다.
+- Milestone과 이슈는 Phase를 시작할 때 PM의 승인을 받고 그 Phase 것만 만듭니다. 구현 담당과 AI 도구는 직접 만들지 않습니다.
 
 ## 이 저장소 고유 문서 규칙
 

@@ -2,7 +2,7 @@
 
 | 기준일 | 근거 | 성격 |
 | --- | --- | --- |
-| 2026-10-11, 2026-10-22 인수인계 준비, 2026-10-30 컴포넌트 구현 추가로 현행화 | Figma 원본(TF팀 디자인 파일, Components·FE 회의용 페이지) MCP 조회, `frontend`·`frontend_admin` 코드 조사(관리자 콘솔 화면별 값 조사 2026-10-11), daangn/seed-design 참고 | 실행 계획. 일정은 다른 우선순위보다 낮아 적지 않음(관리자 콘솔 2026-12 오픈만 제약). 담당자는 노션에서 배정 |
+| 2026-10-11, 2026-10-22 인수인계 준비, 2026-10-30 컴포넌트 구현 추가로 현행화 | Figma 원본(TF팀 디자인 파일, Components·FE 회의용 페이지) MCP 조회, `frontend`·`frontend_admin` 코드 조사(관리자 콘솔 화면별 값 조사 2026-10-11), daangn/seed-design 참고 | 실행 계획. 일정은 다른 우선순위보다 낮아 적지 않음(관리자 콘솔 2026-12 오픈만 제약). 담당자는 GitHub 이슈에서 배정 |
 
 > BOAZ 공개 홈페이지(`frontend`)와 관리자 콘솔(`frontend_admin`)이 함께 쓰는 디자인 토큰, 컴포넌트·패턴 명세, React 컴포넌트를 이 저장소 하나에 모으는 작업 전체를 작업 정의서(Epic) 5개, 티켓 60개로 나눈 문서.
 > 목표는 **기준(토큰·명세)과 두 앱이 함께 쓰는 컴포넌트를 만드는 것**이며 앱 코드 수정은 ADOPT 작업 정의서에서 각 앱 저장소 이슈로 따로 진행함
@@ -30,9 +30,9 @@
 | 티켓 키 | `접두사-두 자리` | 작업 정의서의 절 | `TOKEN-01` |
 | 기능 ID | `티켓 키-두 자리` | 절 안의 표 행 | `TOKEN-01-01` |
 
-- 티켓 1개 = GitHub 이슈 1개 = 노션 엔지니어링 작업 1개. PR 1개 정도로 닫을 수 있는 단위
+- 티켓 1개 = GitHub 이슈 1개. PR 1개 정도로 닫을 수 있는 단위
 - 기능 ID마다 "완료 확인 방법"이 있음. 명령 결과나 파일로 확인할 수 있어야 완료로 봄
-- Milestone과 이슈는 Phase를 시작할 때 디자인 시스템 리드(현재 인프라 담당)가 승인 후 그 Phase 것만 만듦. 구현 담당은 만들지 않음
+- Milestone과 이슈는 Phase를 시작할 때 PM이 승인 후 그 Phase 것만 만듦. 구현 담당은 만들지 않음
 - 선행 티켓이 COMPONENT·PATTERN이면 해당 명세가 `status: review` 이상일 때 선행이 풀린 것으로 봄
 - 선행 티켓이 구현 티켓(COMPONENT-17~33)이면 해당 컴포넌트가 `dev`에 머지되고 그 컴포넌트가 들어간 버전 태그가 있을 때 앱에서 쓸 수 있음
 
@@ -40,8 +40,8 @@
 
 | 문서 | 역할 |
 | --- | --- |
-| 노션 WBS·작업 정의서 | 기준 문서. 티켓 완료 조건과 GitHub 이슈 연결 |
-| `docs/wbs/*.md`(이 폴더) | 노션 원본 마크다운 사본. 노션과 다르면 노션 기준으로 맞춤. 티켓 상태·완료 기록은 노션에서 먼저 고치고 같은 내용을 사본에 옮겨 같은 PR에 넣음. 노션 반영은 디자인 시스템 리드가 함 |
+| `docs/wbs/*.md`(이 폴더)와 명세 | 정본. 티켓 완료 조건과 GitHub 이슈 연결. 티켓 상태·완료 기록은 여기서 고치고 해당 PR에 넣음 |
+| Notion 작업 정의서·Design System 구축 WBS | 이전 기록 사본. 갱신하지 않음. 약어 대응은 아래 "Notion 약어와 저장소 키" |
 | `AGENTS.md` | 토큰 작업 절차·명세 작업 절차·컴포넌트 구현 절차·이름 규칙·breaking 규칙 |
 | `CONTRIBUTING.md` | 처음 합류했을 때 읽는 순서, 권한 체크리스트, 브랜치·리뷰·머지 규칙 |
 | `home/components/_template.md` | 컴포넌트 명세 양식 |
@@ -83,11 +83,11 @@
 | --- | --- | --- | --- |
 | Phase 0 저장소·규칙 | 공개 저장소와 협업 규칙 | CI `Tokens Build` 통과, 이슈 #1·#4·#17~#21 종료 | REPO-00~05, REPO-08 (완료) |
 | Phase 1 파운데이션 | 토큰 v0.1 | 팔레트·시맨틱·타이포·radius·spacing 토큰과 dist 4종, `v0.1.0` 태그 | TOKEN-01~06, REPO-06 |
-| Phase 2 핵심 컴포넌트 | P0 명세 8종과 구현, v0.2 | `home/components/*.md` 8개 `status: review` 이상(완료, #50). 패키지 빌드·Storybook, P0 8종 컴포넌트 `dev` 머지, `v0.2.0` 태그 | COMPONENT-01~08(완료), COMPONENT-17~26, REPO-07 |
+| Phase 2 핵심 컴포넌트 | P0 명세 8종과 구현, v0.2 | `home/components/*.md` 8개 `status: review` 이상(완료, #50). 패키지 빌드·Storybook, P0 8종 컴포넌트 `dev` 머지. `v0.2.0` 태그는 Button 우선 부분 릴리스, 나머지 P0 컴포넌트(COMPONENT-20~26)는 Phase 3의 REPO-09에서 `v0.2.x` patch로 배포(Phase 2 종료를 막지 않음. REPO-09 이슈는 Phase 3 시작 때 만듦) | COMPONENT-01~08(완료), COMPONENT-17~26, REPO-07 |
 | Phase 3 패턴·확장 | 패턴 4종, P1 명세 8종과 구현 7종 | `home/patterns/*.md` 4개, P1 8개 `review`(완료, #50·#71). P1 7종 컴포넌트 `dev` 머지, `v0.2.x` patch 태그 | PATTERN-01~04, COMPONENT-09~16(완료), COMPONENT-27~33, REPO-09 |
 | Phase 4 앱 적용 | 두 앱이 토큰·컴포넌트 사용, 관리자 콘솔 화면 통일 | 각 앱 저장소 PR 머지 | ADOPT-01~07 |
 
-- Phase 2·3의 명세(COMPONENT·PATTERN)는 디자인 시스템 리드가 2026-10-22에 먼저 작성함. 남은 Phase 2·3 작업은 이 명세를 입력으로 한 컴포넌트 구현(COMPONENT-17~33)이고 새로 합류한 프론트엔드 담당(구현 담당)이 맡음(2026-10-30 결정)
+- Phase 2·3의 명세(COMPONENT·PATTERN)는 2026-10-22에 먼저 작성됨. 남은 Phase 2·3 작업은 이 명세를 입력으로 한 컴포넌트 구현(COMPONENT-17~33)이고 새로 합류한 프론트엔드 담당(구현 담당)이 맡음(2026-10-30 결정)
 - Phase 4 중 토큰·값 작업(ADOPT-01·02·05·06)은 Phase 1(v0.1)만 끝나면 시작할 수 있음. 컴포넌트 교체 작업(ADOPT-03-09~21·04·07)은 해당 구현 티켓이 들어간 버전 태그를 기다림
 - 관리자 콘솔 티켓은 ADOPT-02 → 05 → 06 → 07 순서로 컴포넌트 명세(Phase 2)를 기다리지 않고 바로 시작함. 관리자 콘솔이 개발 중이라 화면이 늘기 전에 기준을 맞추기 위함(2026-10-11 결정)
 - `v0.1.0` 발행 후 ADOPT-05는 토큰 설치(ADOPT-02)를 선행으로 두게 됨(2026-10-21 정정)
@@ -97,22 +97,23 @@
 
 ### 인수인계(Phase 2 구현부터)
 
-Phase 0·1(토큰)과 Phase 2·3의 명세(컴포넌트 16종·패턴 4종)는 디자인 시스템 리드(현재 인프라 담당)가 끝냄. 명세는 모두 `status: review`이고 미확인 절에 남은 질문 없음(검색 결과 패널 보류 한 줄만 있음, 2026-10-23). Phase 2·3의 컴포넌트 구현(COMPONENT-17~33)은 구현 담당, Phase 4 앱 적용은 FE 팀이 맡음(2026-10-30 결정)
+Phase 0·1(토큰)과 Phase 2·3의 명세(컴포넌트 16종·패턴 4종)는 2026-10-23까지 끝남. 명세는 모두 `status: review`이고 미확인 절에 남은 질문 없음(검색 결과 패널 보류 한 줄만 있음, 2026-10-23). Phase 2·3의 컴포넌트 구현(COMPONENT-17~33)은 구현 담당, Phase 4 앱 적용은 FE 팀이 맡음(2026-10-30 결정)
 
 - 준비돼 있는 것: 토큰 `v0.1.1`, 명세 `home/components/`·`home/patterns/`, 명세·구현 할 일 `docs/wbs/30-component.md`, 앱별 할 일 `docs/wbs/50-adopt.md`, 작업 절차(`AGENTS.md`), 협업 규칙(`CONTRIBUTING.md`)
-- 리드가 시작 전에 처리하는 것: Phase 2 Milestone과 구현 티켓 이슈 생성·담당자 배정, Figma 열람·노션 편집 권한
-- 구현 담당이 하는 것: 구현 티켓별 브랜치·PR. 명세와 다른 점을 발견하면 명세 수정 이슈를 먼저 냄
+- PM이 시작 전에 처리하는 것: Phase 2 Milestone과 구현 티켓 이슈 생성·담당자 배정, Figma 열람 권한 요청 창구
+- 구현 담당이 하는 것: 구현 티켓별 브랜치·PR. 명세와 다른 점을 발견하면 명세 수정 이슈를 먼저 PM에게 요청함
 - FE 팀이 하는 것: 앱 저장소에서 ADOPT 티켓별 이슈·PR
-- 리드가 하는 것: 명세 질문 응답, 명세 수정, 릴리스 태그, 앱 적용 후 해당 명세 `status: stable` 전환, `docs/wbs` 변경의 노션 반영
+- 해당 티켓 담당(Product Engineer)이 하는 것: 명세 질문 응답, 명세 수정, 앱 적용 후 해당 명세 `status: stable` 전환(전환 뒤 PM이 확인)
+- 릴리스를 맡은 Product Engineer가 하는 것: 릴리스 태그(PM 승인)
 
 | 구분 | 할 일 | 담당 |
 | --- | --- | --- |
-| 시작 전 | Phase 2 Milestone과 COMPONENT-17~26·REPO-07 이슈 생성, 담당자 배정, 권한 부여 | 디자인 시스템 리드 |
+| 시작 전 | Phase 2 Milestone과 COMPONENT-17~26·REPO-07 이슈 생성, 담당자 배정, 권한 부여 | PM |
 | 진행 | COMPONENT-17 → COMPONENT-18 → COMPONENT-19(양식 확정) → COMPONENT-20~26 | 구현 담당 |
 | 진행 | 관리자 콘솔 토큰·값(ADOPT-02 → 05 → 06)은 2026-12 오픈 전 ADOPT-02·05 완료 | FE 팀 |
 | 진행 | frontend 토큰 연결(ADOPT-01) | FE 팀 |
 | 컴포넌트 릴리스 후 | 컴포넌트 교체(ADOPT-03·04·07), ADOPT-03·07 규모 재산정 | FE 팀 |
-| 완료 후 | 적용된 명세 `status: stable` 전환 | 디자인 시스템 리드 |
+| 완료 후 | 적용된 명세 `status: stable` 전환 | 해당 티켓 담당(전환 뒤 PM이 확인) |
 
 ---
 
@@ -183,7 +184,7 @@ Phase 0·1(토큰)과 Phase 2·3의 명세(컴포넌트 16종·패턴 4종)는 �
 | COMPONENT-24 | Tab | 컴포넌트 | 2 | 하루이틀 | COMPONENT-17, COMPONENT-18, COMPONENT-06 | 대기(#90) |
 | COMPONENT-25 | Modal | 컴포넌트 | 2 | 하루이틀 | COMPONENT-17, COMPONENT-18, COMPONENT-19, COMPONENT-07 | 대기(#91) |
 | COMPONENT-26 | Card | 컴포넌트 | 2 | 하루이틀 | COMPONENT-17, COMPONENT-18, COMPONENT-08 | 대기(#92) |
-| REPO-07 | `v0.2.0` 릴리스 | 저장소·규칙 | 2 | 몇 시간 | COMPONENT-17~26 | 대기(#93) |
+| REPO-07 | `v0.2.0` 릴리스(Button 우선 부분 릴리스) | 저장소·규칙 | 2 | 몇 시간 | COMPONENT-19(Button) | 대기(#93) |
 | COMPONENT-27 | FilterChip | 컴포넌트 | 3 | 몇 시간 | COMPONENT-19, COMPONENT-09 | 대기 |
 | COMPONENT-28 | TagChip | 컴포넌트 | 3 | 몇 시간 | COMPONENT-27, COMPONENT-10 | 대기 |
 | COMPONENT-29 | SearchAutocomplete | 컴포넌트 | 3 | 몇 시간 | COMPONENT-20, COMPONENT-11 | 대기 |
@@ -191,7 +192,7 @@ Phase 0·1(토큰)과 Phase 2·3의 명세(컴포넌트 16종·패턴 4종)는 �
 | COMPONENT-31 | Tag | 컴포넌트 | 3 | 몇 시간 | COMPONENT-17, COMPONENT-18, COMPONENT-13 | 대기 |
 | COMPONENT-32 | ProgressBar | 컴포넌트 | 3 | 몇 시간 | COMPONENT-17, COMPONENT-18, COMPONENT-14 | 대기 |
 | COMPONENT-33 | FormAddButton | 컴포넌트 | 3 | 몇 시간 | COMPONENT-19, COMPONENT-20, COMPONENT-16 | 대기 |
-| REPO-09 | Phase 3 릴리스(`v0.2.x`) | 저장소·규칙 | 3 | 몇 시간 | COMPONENT-27~33 | 대기 |
+| REPO-09 | Phase 2·3 나머지 릴리스(`v0.2.x`) | 저장소·규칙 | 3 | 몇 시간 | COMPONENT-20~26, COMPONENT-27~33 | 대기 |
 | ADOPT-01 | frontend 토큰 연결 | 앱 적용 | 4 | 하루이틀 | REPO-06 | 대기 |
 | ADOPT-02 | frontend_admin 토큰 연결 | 앱 적용 | 4 | 몇 시간 | REPO-06 | 대기 |
 | ADOPT-03 | frontend 값 불일치 정리·컴포넌트 교체 | 앱 적용 | 4 | 두 주 | ADOPT-01, COMPONENT-19~33(03-09~21) | 대기 |
@@ -199,6 +200,20 @@ Phase 0·1(토큰)과 Phase 2·3의 명세(컴포넌트 16종·패턴 4종)는 �
 | ADOPT-05 | frontend_admin 값 기준 확정 | 앱 적용 | 4 | 하루이틀 | ADOPT-02 | 대기 |
 | ADOPT-06 | frontend_admin 화면 값 통일 | 앱 적용 | 4 | 한 주 | ADOPT-05 | 대기 |
 | ADOPT-07 | frontend_admin 공용 컴포넌트 | 앱 적용 | 4 | 한 주 | ADOPT-06, COMPONENT-19~26·30 | 대기 |
+
+---
+
+## Notion 약어와 저장소 키
+
+Notion 작업 정의서는 이전 기록 사본이라 갱신하지 않음. 새 티켓은 저장소 키만 씀
+
+| Notion 약어 | 저장소 키 | 비고 |
+| --- | --- | --- |
+| TOKEN | TOKEN | 같음 |
+| CMP | COMPONENT | 명세(COMPONENT-01~16) |
+| PAT | PATTERN | |
+| ADOPT | ADOPT | 같음 |
+| `UI-` | COMPONENT-17~33 | 구현 티켓으로 통합 |
 
 ---
 

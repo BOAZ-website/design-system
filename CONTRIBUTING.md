@@ -6,7 +6,7 @@ BOAZ Design System에 기여하는 방법입니다. 토큰 이름 규칙, 명세
 
 첫 PR까지 아래 순서로 진행합니다. 권한 부여에 시간이 걸릴 수 있어 요청을 가장 먼저 합니다.
 
-1. 디자인 시스템 리드에게 아래 "합류 체크리스트"의 권한과 맡을 티켓의 GitHub 이슈 번호를 요청합니다.
+1. PM에게 아래 "합류 체크리스트"의 권한과 맡을 티켓의 GitHub 이슈 번호를 요청합니다.
 2. [`README.md`](./README.md)로 저장소 구성(`core/tokens/`와 `home/tokens/` → `dist/home/`, `home/components/`와 `home/patterns/` 명세, `home/src/` 컴포넌트 코드)을 봅니다.
 3. [`AGENTS.md`](./AGENTS.md)의 원칙, 토큰 이름 규칙, 컴포넌트 구현 절차, 문서 작성 규칙을 읽습니다.
 4. [`docs/wbs/00-wbs.md`](./docs/wbs/00-wbs.md)의 "읽는 법"·"Phase"·"인수인계"를 읽습니다. 이어서 맡은 티켓이 있는 작업 정의서(명세·구현 모두 `docs/wbs/30-component.md`)와 그 티켓의 명세(`home/components/<id>.md`)를 읽습니다.
@@ -16,25 +16,25 @@ BOAZ Design System에 기여하는 방법입니다. 토큰 이름 규칙, 명세
 8. "컴포넌트 PR 점검"(명세를 고쳤으면 "명세 PR 점검")을 확인한 뒤 base를 `dev`로 PR을 내고 리뷰어를 지정합니다.
 9. 리뷰어 승인 후 머지하고 "머지 후"의 세 가지를 처리합니다.
 
-이 저장소에서 쓰는 역할은 세 가지입니다.
+이 저장소의 역할 체계는 PM과 Product Engineer입니다. 아래는 이 저장소에서 하는 일별 정리입니다.
 
 | 역할 | 하는 일 |
 | --- | --- |
-| 디자인 시스템 리드(현재 인프라 담당) | Phase 시작 승인, 이슈·Milestone 생성, 릴리스 태그, 서버 설정(권한·ruleset), 노션 WBS 반영, 결정 충돌 판정 |
-| 구현 담당 | 맡은 구현 티켓(COMPONENT-17~33)의 컴포넌트 구현과 PR. 명세와 다른 점을 발견하면 명세 수정 이슈를 냄 |
-| 명세 담당 | 명세 수정 이슈의 명세 작성과 PR(현재 디자인 시스템 리드) |
+| PM | Phase 시작 승인, 이슈·Milestone 생성 승인, 서버 설정(권한·ruleset), 결정 충돌 판단, 릴리스 태그 승인, 토큰 이름 삭제·변경 승인 |
+| 릴리스를 맡은 Product Engineer | 릴리스 태그·Release(태그는 PM 승인) |
+| 구현 담당 | 맡은 구현 티켓(COMPONENT-17~33)의 컴포넌트 구현과 PR. 명세와 다른 점을 발견하면 명세 수정 이슈를 PM에게 요청함 |
+| 해당 티켓 담당(Product Engineer) | 명세 수정 이슈의 명세 작성과 PR, 명세 질문 응답. `status: stable` 전환(전환 뒤 PM이 확인) |
 | 리뷰어 | 구현·명세 PR 검토·승인(작성자와 다른 사람) |
 
 ## 합류 체크리스트
 
 | 항목 | 필요한 때 | 요청처 | 확인 방법 |
 | --- | --- | --- | --- |
-| GitHub 조직 가입과 `2nd-frontend` 팀 소속(저장소 push 권한) | 첫 브랜치 push | 디자인 시스템 리드 | 브랜치를 push할 수 있음 |
-| 담당 티켓의 GitHub 이슈 배정 | 첫 커밋 | 디자인 시스템 리드 | 이슈에 담당자로 표시됨 |
-| 노션 WBS 열람·편집 권한 | 티켓 상태 갱신 | 디자인 시스템 리드. 노션 링크도 여기서 받음. 이 저장소에는 링크를 적지 않음 | 노션에서 티켓 상태를 바꿀 수 있음 |
-| Figma 원본(TF팀 디자인 파일) 열람 | 명세 작성 | 디자인 시스템 리드를 통해 디자인팀에 요청(파일 소유는 디자인팀) | 명세의 Figma 노드 ID를 열어 볼 수 있음 |
+| GitHub 조직 가입과 `2nd-frontend` 팀 소속(저장소 push 권한) | 첫 브랜치 push | PM | 브랜치를 push할 수 있음 |
+| 담당 티켓의 GitHub 이슈 배정 | 첫 커밋 | PM | 이슈에 담당자로 표시됨 |
+| Figma 원본(TF팀 디자인 파일) 열람 | 명세 작성 | PM을 통해 디자인팀에 요청(파일 소유는 디자인팀) | 명세의 Figma 노드 ID를 열어 볼 수 있음 |
 | `frontend` 저장소 읽기 | 명세의 "코드 대응" 절 작성 | 공개 저장소라 권한 불필요. 별도로 클론함(읽기만 하고 이 저장소 PR에서 고치지 않음) | 경로를 확인할 수 있음 |
-| `frontend`·`frontend_admin` 쓰기 권한 | Phase 4(ADOPT) 티켓을 맡을 때만 | 디자인 시스템 리드 | 해당 저장소에 브랜치 push |
+| `frontend`·`frontend_admin` 쓰기 권한 | Phase 4(ADOPT) 티켓을 맡을 때만 | PM | 해당 저장소에 브랜치 push |
 | Node 24와 npm | 컴포넌트를 구현하거나 토큰을 고칠 때(명세만 고치면 불필요) | 본인 | `node -v`가 24, `npm run build` 성공 |
 
 - 라벨은 이슈·PR 제목의 `[Type]`으로 자동 붙으므로 라벨·Milestone을 만들 권한은 필요하지 않습니다.
@@ -77,17 +77,17 @@ CI `Tokens Build`는 커밋된 `dist/`가 빌드 결과와 다르면 실패합�
 - 제목은 `[Type] 내용` 양식입니다. 티켓이 있으면 티켓 키를 앞에 둡니다. (예: `[Docs] COMPONENT-01 button 명세`)
 - 허용 Type: `[Feat]` `[Fix]` `[Docs]` `[Style]` `[Refactor]` `[Test]` `[Chore]` `[Hotfix]` `[Release]`(engineering-playbook `conventions/issue-pr.md` "제목")
 - `[Hotfix]`는 PR 제목·`hotfix/*` 브랜치에만 씁니다. 커밋 훅에는 `hotfix` type이 없으므로 커밋 메시지는 `fix: 설명 (#번호)`로 씁니다.
-- 작업 기준은 노션 WBS([`docs/wbs/`](./docs/wbs)는 사본)이고, GitHub 이슈는 노션 티켓과 1:1입니다.
-- 이슈·Milestone은 디자인 시스템 리드가 Phase를 시작할 때 그 Phase 것만 만들고 담당자를 배정합니다. 명세 담당과 AI 도구는 이슈·Milestone·라벨을 만들지 않습니다.
-- 리드가 이슈를 만들 때도 engineering-playbook의 이슈 필수 6값(Assignee, 작업 종류 라벨, Type, Priority, 보드 편입, Project)을 모두 지정합니다. 명령줄·AI로 만들 때는 engineering-playbook 저장소의 `tools/new-issue.sh`를 씁니다(`conventions/issue-pr.md` "이슈").
-- 배정받은 이슈 번호를 커밋 메시지 `(#번호)`, PR 본문 `Issue Number`, 브랜치 이름에 씁니다. 번호가 없으면 커밋하지 말고 디자인 시스템 리드에게 요청합니다.
+- 작업 기준(WBS·작업 정의서·명세)의 정본은 이 저장소의 [`docs/wbs/`](./docs/wbs)와 명세이고, GitHub 이슈는 티켓과 1:1입니다. Notion 작업 정의서·WBS는 이전 기록 사본이라 갱신하지 않습니다.
+- 이슈·Milestone은 PM 승인으로 Phase를 시작할 때 그 Phase 것만 만들고 담당자를 배정합니다. 해당 티켓 담당과 AI 도구는 이슈·Milestone·라벨을 만들지 않습니다.
+- PM이 승인한 이슈를 만들 때도 engineering-playbook의 이슈 필수 6값(Assignee, 작업 종류 라벨, Type, Priority, 보드 편입, Project)을 모두 지정합니다. 명령줄·AI로 만들 때는 engineering-playbook 저장소의 `tools/new-issue.sh`를 씁니다(`conventions/issue-pr.md` "이슈").
+- 배정받은 이슈 번호를 커밋 메시지 `(#번호)`, PR 본문 `Issue Number`, 브랜치 이름에 씁니다. 번호가 없으면 커밋하지 말고 PM에게 요청합니다.
 - `home/components/`, `home/patterns/` 명세 추가·수정은 `docs`(제목 `[Docs]`)입니다. 토큰 이름·값이 함께 바뀌면 그 부분은 `feat`/`fix`로 따로 커밋합니다.
 
 ### 리뷰와 머지
 
-- 리뷰어는 PR 작성자가 직접 지정합니다. 후보는 `2nd-frontend` 팀원(작성자 제외)이고, 없으면 디자인 시스템 리드가 리뷰어가 됩니다.
+- 리뷰어는 PR 작성자가 직접 지정합니다. 후보는 `2nd-frontend` 팀원(작성자 제외)이고, 없으면 PM이 대체 리뷰어를 정합니다.
 - 명세 PR은 작성자가 아닌 리뷰어 1명 이상의 승인(Approve)을 받은 뒤 머지합니다. 룰셋이 승인 1명, `repo-rule-keeper`와 `CI` 통과를 필수로 요구합니다(engineering-playbook `conventions/repos.md` "룰셋 표준"). 작성자가 승인과 검사 통과를 확인한 뒤 직접 머지합니다.
-- 영업일 2일 안에 리뷰어가 없으면 작성자가 CodeRabbit(자동 리뷰 도구) 코멘트를 해소하고 아래 "명세 PR 점검"을 PR 본문에 적은 뒤 PO 팀에 머지를 요청합니다. PO 팀이 룰셋 우회로 머지하고 `우회 사유:` 댓글을 남기며, 리뷰어가 사후 리뷰합니다. 이 경우 `status: review`까지만 올립니다.
+- 영업일 2일 안에 리뷰가 없으면 PM에게 알리고, PM이 정한 대체 리뷰어의 승인을 받아 머지합니다. 리뷰 지연은 룰셋 우회 사유가 아닙니다(우회는 engineering-playbook `conventions/repos.md` "룰셋 표준"의 기준만 따름). CodeRabbit(자동 리뷰 도구) 코멘트는 사람 승인을 대신하지 않습니다.
 - `stable`은 작성자가 아닌 사람의 승인 없이 올리지 않습니다.
 - GitHub의 draft PR은 CodeRabbit이 리뷰하지 않으므로 명세 검토 목적에는 쓰지 않습니다. 명세의 `status: draft`와는 다른 것입니다.
 
@@ -118,8 +118,8 @@ PR 본문 "상세 내용"에 아래를 확인했다고 적습니다.
 ### 머지 후
 
 1. 이슈가 닫혔는지, 작업 정의서(`docs/wbs/30-component.md` 등)의 "GitHub 이슈" 칸에 번호가 있는지 확인합니다.
-2. 노션 티켓 상태를 완료로 바꾸고 PR 링크를 적습니다. 노션 편집 권한이 없으면 디자인 시스템 리드에게 요청합니다.
-3. `docs/wbs/00-wbs.md`의 티켓 상태가 `완료(#이슈번호)`인지 확인합니다. 빠졌으면 별도 PR로 넣습니다. 노션을 먼저 고치고 사본을 맞춥니다.
+2. `docs/wbs/00-wbs.md`의 티켓 상태가 `완료(#이슈번호)`인지 확인합니다. 빠졌으면 별도 PR로 넣습니다.
+3. 팀 Notion 티켓 상태는 playbook `process/dev-cycle.md`를 따릅니다.
 
 ## 커밋 메시지
 
