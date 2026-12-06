@@ -405,7 +405,7 @@
 | 기능 ID | 기능 | 완료 확인 방법 |
 | --- | --- | --- |
 | COMPONENT-25-01 | `home/components/modal.md`의 오버레이·본문·버튼 영역(모달 안 버튼은 COMPONENT-19 Button 사용) | 종류별 story |
-| COMPONENT-25-02 | role은 명세대로 `alertdialog`. `dialog` 선택은 만들지 않음(관리자 콘솔 확인·입력 모달용이었으나 0017로 관리자 콘솔은 패키지 Modal을 쓰지 않음. 관리자 모달 `role="dialog"` 규칙은 ADOPT-07 `src/shared/ui`에서 정함) | 테스트(role 값) |
+| COMPONENT-25-02 | role은 명세대로 기본 `alertdialog`, 로딩 모달은 `dialog` + `aria-busy="true"`(`home/components/modal.md` 7절, `home/patterns/feedback.md`). 관리자 콘솔 확인·입력 모달을 위한 `dialog` 선택은 0017로 관리자 콘솔이 패키지 Modal을 쓰지 않아 없앰(관리자 모달 규칙은 ADOPT-07 `src/shared/ui`에서 정함) | 테스트(role 값) |
 | COMPONENT-25-03 | 열 때 포커스 이동, 포커스 가두기, Esc 닫기, 닫은 뒤 연 요소로 포커스 복귀, 뒤 화면 스크롤 막기 | 테스트(Tab 순환, Esc, 포커스 복귀) |
 | COMPONENT-25-04 | `home/patterns/feedback.md`의 모달 사용처(확인, loading, 안내)를 story로 둠 | 사용처별 story |
 

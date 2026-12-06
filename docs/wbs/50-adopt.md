@@ -102,7 +102,7 @@
 | --- | --- | --- |
 | ADOPT-05-01 | 이관 | 회색 역할 값은 관리자 값이라 `frontend_admin#113`(`docs/05-design-system.md`)이 정함. "Figma 정식 회색"·팔레트 변수 참조 확인은 폐기 |
 | ADOPT-05-02 | 이관 | 강조색·포커스 링은 `frontend_admin#113`이 정하고 `theme.css` 반영은 `frontend_admin#114`. purple 팔레트 이름·팔레트 변수 참조 확인은 폐기 |
-| ADOPT-05-03 | 이관 | Figma 밖 값 7개 모두 관리자 값. 확정된 값부터 `admin/tokens/`로 옮김(#98 6번) |
+| ADOPT-05-03 | 이관 | Figma 밖 값 7개 모두 관리자 값. 값은 `frontend_admin#113`, `theme.css` 반영은 `frontend_admin#114`. 확정된 값부터 `admin/tokens/`로 옮김(#98 6번) |
 | ADOPT-05-04 | 이관 | 상태 표시 규칙은 `frontend_admin` 규칙 문서(`frontend_admin#113`)로 옮김 |
 | ADOPT-05-05 | 유지 | 2026-12-06 관리자 콘솔 값으로 확정(아래 표) |
 | ADOPT-05-06 | 이관 | `theme.css` 정리라 `frontend_admin#114` |
@@ -135,9 +135,9 @@
 | ADOPT-06-05 | 이관 | 모달 오버레이, `frontend_admin#114`(공통 조각) |
 | ADOPT-06-06 | 유지 | 2026-12-06 확정: 드롭다운·팝업처럼 떠 있는 것에만 그림자, 카드·표·패널은 그림자 없음. 화면 적용은 `frontend_admin#115`·`#116` |
 | ADOPT-06-07 | 유지 | 2026-12-06 확정: 글자 단계 `text-xs` 12px ~ `text-2xl` 24px, 기본 글자 14px 유지(16px 배율, frontend_admin#111 머지됨). 화면 적용은 `frontend_admin#115`·`#116` |
-| ADOPT-06-08 | 이관 | 회색 직접 지정 치환, 화면별 이슈 |
-| ADOPT-06-09 | 이관 | hex 치환, 화면별 이슈 |
-| ADOPT-06-10 | 이관 | `index.css` 정리라 `frontend_admin#114`. `tailwind-theme.css` import 순서 제약은 패키지 `home/` 토큰을 설치하지 않으므로 폐기 |
+| ADOPT-06-08 | 이관 | 회색 직접 지정 치환, 화면별 `frontend_admin#115`(서류 평가)·`#116`(출결·시스템 및 계정) |
+| ADOPT-06-09 | 이관 | hex 치환, 화면별 `frontend_admin#115`·`#116` |
+| ADOPT-06-10 | 이관 | `index.css` 정리라 `frontend_admin#114`. `tailwind-theme.css` import 순서 제약과 `bg-boaz-palette-*` 생성 확인은 패키지 `home/` 토큰을 설치하지 않으므로 폐기(아래 표 행도 고침) |
 
 | 기능 ID | 기능 | 완료 확인 방법 |
 | --- | --- | --- |
@@ -150,7 +150,7 @@
 | ADOPT-06-07 | 임의 글자 크기(`text-[11px]` 등)를 기본 단계로 바꿈(2026-12-06 확정). 글자 단계는 `text-xs` 12px ~ `text-2xl` 24px(16px 배율, frontend_admin#111 머지됨), 기본 글자는 14px 유지 | `grep -rE 'text-\[[0-9]+px\]' src` 0건 |
 | ADOPT-06-08 | 회색 직접 지정을 시맨틱 클래스로 바꿈: `bg-white` → `bg-card`, `bg-slate-50`·`bg-slate-100` → `bg-background` 또는 `bg-muted`(쓰인 자리에 따라 판단, 일괄 치환 금지), `text-slate-400`(244곳, 흰 바탕 2.56:1 미달)·`text-slate-500` → `text-muted-foreground`, 나머지 `slate-*` 글자·테두리 → `text-foreground`·`border-border` | `grep -rE 'slate-[0-9]' src` 0건 |
 | ADOPT-06-09 | 하드코딩 hex를 시맨틱 클래스·CSS 변수로 바꿈(인라인 `style` 포함) | `grep -rE '#[0-9a-fA-F]{6}' src --include='*.tsx'` 0건 |
-| ADOPT-06-10 | 치환이 끝난 뒤 Tailwind 기본 팔레트를 막음. `@theme { --color-*: initial; }`를 `index.css`의 `tailwind-theme.css` import보다 **앞**에 두고(뒤에 두면 `--color-boaz-*` 전체가 지워짐), `--color-white`·`--color-black`은 다시 선언함(`bg-white`·`bg-black/50` 오버레이가 사라지지 않게). 그 뒤 시맨틱 색을 선언함. 치환 전에 넣으면 클래스가 사라져 화면이 깨지므로 마지막에 넣음. ESLint(`eslint.config.js`, CI `lint.yml`)가 있으므로 `no-restricted-syntax`로 `slate-*` 클래스를 막는 방법도 검토함 | `bg-slate-100`을 새로 쓰면 스타일이 적용되지 않음, `bg-boaz-palette-purple-200`·`bg-white` 클래스는 생성됨, `npm run build` 성공 |
+| ADOPT-06-10 | 치환이 끝난 뒤 Tailwind 기본 팔레트를 막음(`@theme { --color-*: initial; }`). `--color-white`·`--color-black`은 다시 선언함(`bg-white`·`bg-black/50` 오버레이가 사라지지 않게). 치환 전에 넣으면 클래스가 사라져 화면이 깨지므로 마지막에 넣음. `index.css`의 선언 위치와 정리 방식은 `frontend_admin#114`에서 정함(0017로 `home/` 토큰 `tailwind-theme.css`를 import하지 않으므로 그 import 순서 지침은 폐기). ESLint(`eslint.config.js`, CI `lint.yml`)의 `no-restricted-syntax`로 `slate-*` 클래스를 막는 방법도 검토함 | `bg-slate-100`을 새로 쓰면 스타일이 적용되지 않음, `bg-white` 클래스는 생성됨, `grep -rE 'boaz-' src` 0건(글꼴 import 제외, ADOPT-02-02), `npm run build` 성공 |
 
 ## ADOPT-07 frontend_admin 공용 조각
 
@@ -158,15 +158,15 @@
 
 | 기능 ID | 처리(0017) | 이유·대상 |
 | --- | --- | --- |
-| ADOPT-07-01 | 이관 | `src/shared/ui` 정리 결정, `frontend_admin`(#98 4번) |
-| ADOPT-07-02 | 이관 | 패키지 `Button` 교체는 폐기. 버튼 조각은 `src/shared/ui`에서 정리 |
-| ADOPT-07-03 | 이관 | 패키지 `TextField`·`Select` 교체는 폐기. 입력·셀렉트·날짜 입력 조각은 `src/shared/ui`에서 정리 |
-| ADOPT-07-04 | 이관 | 패키지 `Modal` 교체는 폐기. 모달 조각은 `src/shared/ui`에서 정리(`role="dialog"` 규칙은 유지) |
-| ADOPT-07-05 | 이관 | 표 조각, `src/shared/ui` |
-| ADOPT-07-06 | 이관 | 패키지 `Card`·`Tag` 교체는 폐기. 카드·태그·배지 조각은 `src/shared/ui`에서 정리 |
-| ADOPT-07-07 | 이관 | 빈 상태·불러오기 실패 안내 조각, `src/shared/ui` |
-| ADOPT-07-08 | 이관 | 패키지 `Tab` 교체는 폐기. 탭 조각은 `src/shared/ui`에서 정리 |
-| ADOPT-07-09 | 이관 | 패키지 `Pagination` 교체는 폐기. 페이지 이동 조각은 `src/shared/ui`에서 정리 |
+| ADOPT-07-01 | 이관 | `src/shared/ui` 정리 결정, `frontend_admin`(#98 4번). 대상 `frontend_admin#114`(공통 조각) |
+| ADOPT-07-02 | 이관 | 패키지 `Button` 교체는 폐기. 버튼 조각은 `src/shared/ui`에서 정리. 대상 `frontend_admin#114`(공통 조각) |
+| ADOPT-07-03 | 이관 | 패키지 `TextField`·`Select` 교체는 폐기. 입력·셀렉트·날짜 입력 조각은 `src/shared/ui`에서 정리. 대상 `frontend_admin#114`(공통 조각) |
+| ADOPT-07-04 | 이관 | 패키지 `Modal` 교체는 폐기. 모달 조각은 `src/shared/ui`에서 정리(`role="dialog"` 규칙은 유지). 대상 `frontend_admin#114`(공통 조각) |
+| ADOPT-07-05 | 이관 | 표 조각, `src/shared/ui`. 대상 `frontend_admin#114`(공통 조각) |
+| ADOPT-07-06 | 이관 | 패키지 `Card`·`Tag` 교체는 폐기. 카드·태그·배지 조각은 `src/shared/ui`에서 정리. 대상 `frontend_admin#114`(공통 조각) |
+| ADOPT-07-07 | 이관 | 빈 상태·불러오기 실패 안내 조각, `src/shared/ui`. 대상 `frontend_admin#114`(공통 조각) |
+| ADOPT-07-08 | 이관 | 패키지 `Tab` 교체는 폐기. 탭 조각은 `src/shared/ui`에서 정리. 대상 `frontend_admin#114`(공통 조각) |
+| ADOPT-07-09 | 이관 | 패키지 `Pagination` 교체는 폐기. 페이지 이동 조각은 `src/shared/ui`에서 정리. 대상 `frontend_admin#114`(공통 조각) |
 
 - 정리가 끝나 확정된 조각은 `admin/`으로 옮김. 시작 조건은 그 조각을 쓰는 화면이 모두 완성되고 다음 화면에서 모양을 바꿀 계획이 없을 때(#98 5번)
 - 색·크기: ADOPT-05 기준을 따르며 COMPONENT 명세를 따르지 않음. 패키지 컴포넌트에 시맨틱 색·크기 변수를 덮어써 적용하는 방식(`docs/wbs/30-component.md` "관리자 콘솔 적용 방식", 2026-10-30 결정)은 0017로 대체됨
