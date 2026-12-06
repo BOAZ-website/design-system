@@ -34,7 +34,8 @@ BOAZ Design System에 기여하는 방법입니다. 토큰 이름 규칙, 명세
 | 담당 티켓의 GitHub 이슈 배정 | 첫 커밋 | PM | 이슈에 담당자로 표시됨 |
 | Figma 원본(TF팀 디자인 파일) 열람 | 명세 작성 | PM을 통해 디자인팀에 요청(파일 소유는 디자인팀) | 명세의 Figma 노드 ID를 열어 볼 수 있음 |
 | `frontend` 저장소 읽기 | 명세의 "코드 대응" 절 작성 | 공개 저장소라 권한 불필요. 별도로 클론함(읽기만 하고 이 저장소 PR에서 고치지 않음) | 경로를 확인할 수 있음 |
-| `frontend`·`frontend_admin` 쓰기 권한 | Phase 4(ADOPT) 티켓을 맡을 때만 | PM | 해당 저장소에 브랜치 push |
+| `frontend` 쓰기 권한 | Phase 4 ADOPT-01·03·04 티켓을 맡을 때만 | PM | 해당 저장소에 브랜치 push |
+| `frontend_admin` 쓰기 권한 | ADOPT-02(`core/` 글꼴 연결)나 이관된 ADOPT-05~07 이슈를 맡을 때만(결정 0017) | PM | 해당 저장소에 브랜치 push |
 | Node 24와 npm | 컴포넌트를 구현하거나 토큰을 고칠 때(명세만 고치면 불필요) | 본인 | `node -v`가 24, `npm run build` 성공 |
 
 - 라벨은 이슈·PR 제목의 `[Type]`으로 자동 붙으므로 라벨·Milestone을 만들 권한은 필요하지 않습니다.

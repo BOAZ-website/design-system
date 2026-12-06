@@ -9,8 +9,8 @@
 - 상태를 한 가지 방식으로 정의함: **기본 상태**(default · disabled · selected · invalid · completed 중 하나) × **상호작용**(rest · hover · press · focus-visible). `hover-selected`처럼 두 상태를 합친 이름을 만들지 않고 selected 행의 hover 칸에 적음
 - 명세(COMPONENT-01~16)를 먼저 만들고, 명세를 입력으로 React 컴포넌트를 구현함(COMPONENT-17~33, 아래 "구현" 절. 2026-10-30 결정). 명세마다 frontend 현재 구현 위치와 대응하는 ADOPT 티켓을 적음
 
-**범위:** 공개 홈페이지 컴포넌트(라이브·Figma 기준). 명세의 값(색·크기)은 홈페이지 기준이고, 관리자 콘솔은 같은 컴포넌트를 쓰되 색·크기를 관리자 값으로 바꿔 씀(방식은 아래 "관리자 콘솔 적용 방식"). 동작·접근성은 두 앱 모두 명세를 따름
-**범위 밖:** 페이지 전용 조각(커리큘럼 주차 행, 리크루팅 섹션, 탭바·푸터 레이아웃), 관리자 전용 컴포넌트(ADOPT-07)
+**범위:** 공개 홈페이지 컴포넌트(라이브·Figma 기준). 명세의 값(색·크기)과 컴포넌트는 `home/`이 정본이고 홈페이지(`frontend`)만 씀. 관리자 콘솔은 이 컴포넌트를 쓰지 않음(두 앱이 함께 쓰는 것은 `core/` 글꼴뿐, 2026-12-06 engineering-playbook 결정 0017. 2026-10-30 결정 "관리자 콘솔 적용 방식"은 0017로 대체됨)
+**범위 밖:** 페이지 전용 조각(커리큘럼 주차 행, 리크루팅 섹션, 탭바·푸터 레이아웃), 관리자 컴포넌트(`frontend_admin` `src/shared/ui/`에서 정리하고 확정된 것부터 `admin/`으로 옮김, ADOPT-07)
 
 ### 명세 파일 양식
 
@@ -242,11 +242,11 @@
 ## 구현(COMPONENT-17~33)
 
 - `home/components/<id>.md` 명세(COMPONENT-01~16)를 React 컴포넌트로 구현해 이 저장소 패키지(`@boaz/design-system`)로 배포함(2026-10-30 결정)
-- 공개 홈페이지(`frontend`)와 관리자 콘솔(`frontend_admin`)이 같은 컴포넌트를 씀. 앱은 git 태그로 설치하고 화면의 직접 마크업을 패키지 컴포넌트로 바꿈(ADOPT-03·04·07)
+- 공개 홈페이지(`frontend`)가 이 컴포넌트를 씀. 앱은 git 태그로 설치하고 화면의 직접 마크업을 패키지 컴포넌트로 바꿈(ADOPT-03·04). 관리자 콘솔은 쓰지 않음(0017)
 - 명세가 결과물의 정의임. 값·상태·동작·접근성은 명세를 따르고, 구현 중 명세와 다른 점을 발견하면 명세 수정 이슈를 먼저 냄
 
 **범위:** 패키지 빌드 구성, Storybook, P0 8종(button, text-field, select, checkbox, radio, tab, modal, card), P1 7종(filter-chip, tag-chip, search-autocomplete, pagination, tag, progress-bar, form-add-button)
-**범위 밖:** selection-card(사용처 없음, 2026-10-23 결정), search-autocomplete 결과 패널(2026-10-23 보류), 관리자 전용 컴포넌트(표, 빈 상태·불러오기 실패 안내, 날짜 입력. ADOPT-07에서 `frontend_admin`에 만듦), npm 레지스트리 배포, Storybook 사이트 배포
+**범위 밖:** selection-card(사용처 없음, 2026-10-23 결정), search-autocomplete 결과 패널(2026-10-23 보류), 관리자 컴포넌트(표, 빈 상태·불러오기 실패 안내, 날짜 입력 등. ADOPT-07에서 `frontend_admin` `src/shared/ui/`로 정리하고 확정된 것부터 `admin/`으로 옮김), npm 레지스트리 배포, Storybook 사이트 배포
 
 ### 구현 규칙
 
@@ -254,20 +254,21 @@
 | --- | --- |
 | 위치 | `home/src/components/<id>/`에 `<Name>.tsx`, `<Name>.module.css`, `<Name>.stories.tsx`, `<Name>.test.tsx`. `<id>`는 명세 파일 이름과 같음 |
 | 스타일 | 컴포넌트별 CSS Modules 파일. 값은 `var(--boaz-*)` 토큰 변수로만 씀. 명세의 `raw:` 값만 CSS에 직접 적고 "비토큰 값" 절을 주석으로 가리킴 |
-| 색 참조 | 시맨틱 색 변수(`--boaz-color-bg-*`·`--boaz-color-fg-*`·`--boaz-color-stroke-*`)를 씀. 팔레트 변수 직접 참조는 명세가 팔레트 경로로 적은 칸만 씀. 관리자 콘솔이 시맨틱 변수를 덮어써 색을 바꿀 수 있게 하기 위함 |
+| 색 참조 | 시맨틱 색 변수(`--boaz-color-bg-*`·`--boaz-color-fg-*`·`--boaz-color-stroke-*`)를 씀. 팔레트 변수 직접 참조는 명세가 팔레트 경로로 적은 칸만 씀. 색을 용도 이름으로 참조해 `home/tokens/` 값 변경만으로 바꿀 수 있게 하기 위함(관리자 콘솔 덮어쓰기는 0017로 대체) |
 | 스타일 방식 | 앱의 스타일 도구(Vanilla Extract·Tailwind)에 의존하지 않음. 앱은 `tokens.css`와 패키지 CSS를 import만 하면 됨 |
 | React | `react`·`react-dom`은 peer 의존성(두 앱 모두 19). 패키지에 React를 넣지 않음 |
 | 상태 | 명세 4절 States의 기본 상태(default · disabled · selected · invalid · completed) × 상호작용(rest · hover · press · focus-visible)을 모두 구현함. 상태 이름은 명세 그대로 prop·data 속성 이름에 씀 |
 | 접근성 | 명세 7절 Accessibility의 role·키보드·aria·포커스 링·터치 영역을 모두 구현함. 키보드 동작은 테스트로 확인함 |
 | 이름 | 컴포넌트 이름은 PascalCase(`Button`, `TextField`). variant·size 값은 명세 3절 이름 그대로 씀. FE 합의 이름(`large-round` 등)은 명세 9절 대응표로만 찾음 |
-| 크기 | 높이·패딩·글자 크기·행간·모서리는 컴포넌트 CSS 변수 `--boaz-<id>-<속성>`(예: `--boaz-button-height`)으로 읽고 명세 3절 값을 fallback으로 둠(`height: var(--boaz-button-height, 42px)`). 패키지는 이 변수를 선언하지 않음. 관리자 콘솔이 `theme.css`에서 덮어써 ADOPT-05 크기를 적용함. 패키지는 관리자 크기 값을 갖지 않음(2026-10-30 결정) |
+| 크기 | 높이·패딩·글자 크기·행간·모서리는 컴포넌트 CSS 변수 `--boaz-<id>-<속성>`(예: `--boaz-button-height`)으로 읽고 명세 3절 값을 fallback으로 둠(`height: var(--boaz-button-height, 42px)`). 패키지는 이 변수를 선언하지 않음. 패키지는 관리자 크기 값을 갖지 않음(2026-10-30 결정. "관리자 콘솔이 `theme.css`에서 덮어써 ADOPT-05 크기를 적용함"은 0017로 대체: 관리자 콘솔은 패키지 컴포넌트를 쓰지 않음) |
 | 확인 | 티켓마다 story(상태 조합별)와 테스트(키보드·aria). `npm run build`·`npm test`·Storybook 빌드가 CI에서 통과해야 머지함 |
 
 - COMPONENT-19(button)을 먼저 끝내 구현 양식(파일 구성, prop 이름 방식, story·테스트 구성)을 확정하고 나머지는 그 양식으로 씀. 첫 PR 리뷰가 양식 확정 리뷰를 겸함
 - COMPONENT-19~26은 COMPONENT-17·18 뒤에 서로 선행 없이 진행할 수 있음. 단, text-field를 쓰는 컴포넌트(search-autocomplete, form-add-button)는 COMPONENT-20 뒤에 함
 
-### 관리자 콘솔 적용 방식 (2026-10-30 결정)
+### 관리자 콘솔 적용 방식 (2026-10-30 결정, 0017로 대체)
 
+- 0017(2026-12-06)로 관리자 콘솔은 이 패키지 컴포넌트를 쓰지 않으므로 아래 색·크기 덮어쓰기는 적용하지 않음. 지난 결정 기록으로 남기며, 컴포넌트 CSS 변수 규칙은 그대로 유지함
 - 색: 관리자 `theme.css`에서 시맨틱 색 변수(`--boaz-color-bg-*` 등)를 덮어씀
 - 크기: 위 "크기" 행의 컴포넌트 CSS 변수를 관리자 `theme.css`의 `:root`에서 덮어씀. 한 컴포넌트에 크기가 두 가지 이상 필요하면(예: 표 행·툴바 버튼 32px) 그 자리에만 클래스로 변수 값을 지정함
 - 접근성 값(포커스 링 굵기·간격, 누르는 영역 24×24 이상)은 변수로 열지 않고 컴포넌트 CSS에 고정함. 포커스 링 색은 시맨틱 색 덮어쓰기로 바꿀 수 있음
@@ -277,7 +278,7 @@
   - `tokens/` JSON과 `dist/tokens.css`에 넣지 않음. `AGENTS.md` "토큰 이름 규칙"의 컴포넌트 전용 토큰 계층에 해당하지 않음
   - 컴포넌트 루트·size 클래스에서 변수에 값을 선언하지 않음. 선언하면 앱이 덮어쓴 값이 적용되지 않음
   - 컴포넌트마다 변수 목록을 story 문서 설명에 적음. 변수 이름 삭제·변경은 prop 이름 삭제·변경과 같은 breaking 변경으로 봄
-  - Storybook 관리자 배경(COMPONENT-18-02)에 관리자 크기 덮어쓰기 예시를 함께 넣어 관리자 크기에서 화면이 깨지지 않는지 확인함
+  - Storybook 관리자 배경(COMPONENT-18-02)에 관리자 크기 덮어쓰기 예시를 함께 넣어 관리자 크기에서 화면이 깨지지 않는지 확인함(0017로 대체: 관리자 바탕과 `.storybook/admin-preset.css`는 design-system#98 "앞으로 진행 순서" 7번대로 정리함. 파일 정리도 그 작업에서 함)
 
 ---
 
@@ -309,11 +310,11 @@
 | 기능 ID | 기능 | 완료 확인 방법 |
 | --- | --- | --- |
 | COMPONENT-18-01 | Storybook(React + Vite) 설치, `npm run storybook`·`npm run build-storybook` 스크립트. `tokens.css`를 전역으로 불러옴 | 로컬에서 Storybook 실행, story 화면에 `--boaz-*` 변수 적용 |
-| COMPONENT-18-02 | 배경 전환: 홈페이지(검정 바탕 `color.bg.canvas`)와 관리자 콘솔(흰 바탕, 시맨틱 색·크기 변수 덮어쓰기 예시 포함) 두 가지 | 툴바에서 전환 시 관리자 색·크기로 바뀜 |
+| COMPONENT-18-02 | 배경 전환: 홈페이지(검정 바탕 `color.bg.canvas`)와 관리자 콘솔(흰 바탕, 시맨틱 색·크기 변수 덮어쓰기 예시 포함) 두 가지(완료. 관리자 바탕은 0017로 대체: #98 "앞으로 진행 순서" 7번에서 Storybook을 `Home/*`·`Admin/*` 목록으로 나누고 `.storybook/admin-preset.css`를 정리함) | 툴바에서 전환 시 관리자 색·크기로 바뀜 |
 | COMPONENT-18-03 | 접근성 검사 애드온(a11y) 추가 | story마다 접근성 패널 표시 |
 | COMPONENT-18-04 | CI에서 Storybook 빌드 실행 | Storybook 빌드 실패 시 CI 실패 |
 
-- 관리자 배경 미리보기 값(2026-10-31 결정): 명세 9절 색 덮어쓰기 목록에 brand 주 버튼 색 purple-200(#6250C7)·hover purple-300(#493C95)을 더함(ADOPT-05-02). 모서리 4px(관리자 콘솔 기준, ADOPT-05-05 결정 전 임시). 값은 `.storybook/`에만 두고 패키지에 넣지 않음
+- 관리자 배경 미리보기 값(2026-10-31 결정): 명세 9절 색 덮어쓰기 목록에 brand 주 버튼 색 purple-200(#6250C7)·hover purple-300(#493C95)을 더함(ADOPT-05-02). 모서리 4px(관리자 콘솔 기준, ADOPT-05-05 결정 전 임시. 2026-12-06 확정 값은 입력·버튼 `rounded-sm` 6.5px이라 4px은 확정 값이 아니며, 이 미리보기 값 전체는 0017로 대체됨: 관리자 바탕은 #98 7번대로 정리함). 값은 `.storybook/`에만 두고 패키지에 넣지 않음
 
 ## COMPONENT-19 Button 구현
 
@@ -404,7 +405,7 @@
 | 기능 ID | 기능 | 완료 확인 방법 |
 | --- | --- | --- |
 | COMPONENT-25-01 | `home/components/modal.md`의 오버레이·본문·버튼 영역(모달 안 버튼은 COMPONENT-19 Button 사용) | 종류별 story |
-| COMPONENT-25-02 | role은 명세대로 `alertdialog`. 관리자 콘솔용 확인·입력 모달을 위해 `dialog`도 고를 수 있게 함(ADOPT-07 관리자 모달 규칙) | 테스트(role 값) |
+| COMPONENT-25-02 | role은 명세대로 기본 `alertdialog`, 로딩 모달은 `dialog` + `aria-busy="true"`(`home/components/modal.md` 7절, `home/patterns/feedback.md`). 관리자 콘솔 확인·입력 모달을 위한 `dialog` 선택은 0017로 관리자 콘솔이 패키지 Modal을 쓰지 않아 없앰(관리자 모달 규칙은 ADOPT-07 `src/shared/ui`에서 정함) | 테스트(role 값) |
 | COMPONENT-25-03 | 열 때 포커스 이동, 포커스 가두기, Esc 닫기, 닫은 뒤 연 요소로 포커스 복귀, 뒤 화면 스크롤 막기 | 테스트(Tab 순환, Esc, 포커스 복귀) |
 | COMPONENT-25-04 | `home/patterns/feedback.md`의 모달 사용처(확인, loading, 안내)를 story로 둠 | 사용처별 story |
 
