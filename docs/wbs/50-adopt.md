@@ -1,19 +1,20 @@
 # ADOPT 앱 적용 작업 정의서
 
-기준일 2026-10-11, 2026-10-21 앱 코드 대조 후 ADOPT-01·02·05·06 정정, 2026-10-30 컴포넌트 교체 방식으로 ADOPT-03·04·07 정정 · → 전체 구성은 `docs/wbs/00-wbs.md` 참조
+기준일 2026-10-11, 2026-10-21 앱 코드 대조 후 ADOPT-01·02·05·06 정정, 2026-10-30 컴포넌트 교체 방식으로 ADOPT-03·04·07 정정, 2026-12-06 결정 0017로 관리자 범위 정정 · → 전체 구성은 `docs/wbs/00-wbs.md` 참조
 
 ## 작업 정의서 목적
 
-- 두 앱이 `v0.1.1` 토큰(2026-10-22 `radius.xs` 추가)을 git 태그로 설치해 쓰게 함
-- 두 앱 화면의 직접 마크업을 이 저장소의 React 컴포넌트(COMPONENT 작업 정의서 `docs/wbs/30-component.md` 구현 티켓)로 교체함(ADOPT-03·04·07, 2026-10-30 결정)
-- 관리자 콘솔의 화면별 값(색·모서리·그림자·글자 크기)과 공용 컴포넌트를 통일함(ADOPT-05~07)
-  - 디자인팀 Figma는 공개 홈페이지(검정 바탕) 전용이라 관리자 콘솔 디자인이 없음
-  - 색은 Figma 정식 색(팔레트 토큰과 같은 값)을 씀. Figma에 없는 값 7개만 관리자 `theme.css`에 임시로 정함(ADOPT-05-03)
-  - 크기(모서리·글자·간격)는 관리자 콘솔에서 정함. 컴포넌트는 Figma의 색과 hover·press 순서만 따름
-  - `v0.1.0`이 2026-10-11에 발행돼, ADOPT-02에서 토큰을 설치한 뒤 팔레트 변수를 참조함(2026-10-21 정정. 이전에는 값을 복사해 쓰기로 했었음)
+- 홈페이지(`frontend`)가 `v0.1.1` 토큰(2026-10-22 `radius.xs` 추가)을 git 태그로 설치해 쓰게 함(ADOPT-01)
+- 홈페이지 화면의 직접 마크업을 이 저장소의 React 컴포넌트(COMPONENT 작업 정의서 `docs/wbs/30-component.md` 구현 티켓)로 교체함(ADOPT-03·04, 2026-10-30 결정)
+- 관리자 콘솔(`frontend_admin`)은 `core/` 글꼴(글꼴 스택, 굵기)만 받음(ADOPT-02, 2026-12-06 engineering-playbook 결정 0017). 지금 패키지에 `./core/*` export가 없어 글꼴만 가져올 경로가 없으므로 연결은 "core export 추가 뒤"에 하고, 그 전까지 관리자 콘솔은 글꼴 값(Pretendard, 굵기 4종)을 앱에 직접 적음
+- 관리자 콘솔의 화면별 값(색·모서리·그림자·글자 크기)과 화면 조각은 `frontend_admin`(`docs/05-design-system.md`, `theme.css`, `src/shared/ui/`)이 확정 전까지 정하고, 확정된 것부터 `admin/`으로 옮김(ADOPT-05~07, 0017. design-system#98 "앞으로 진행 순서" 3~7번)
+  - 디자인팀 Figma는 공개 홈페이지(검정 바탕) 전용이라 관리자 콘솔 디자인이 없음. 관리자 값은 관리자 콘솔이 정하며 홈페이지 Figma 팔레트에서 고르지 않음(0017로 대체. 이전에는 Figma 정식 색을 쓰고 Figma에 없는 값 7개만 `theme.css`에 임시로 정하기로 했었음)
+  - 크기(모서리·글자·간격)는 관리자 콘솔에서 정함
+  - `v0.1.0` 발행 뒤 ADOPT-02에서 팔레트 변수를 참조하기로 한 2026-10-21 정정은 0017로 대체됨(관리자 콘솔은 `home/` 토큰을 설치하지 않음)
 - 이 저장소에서는 앱 코드를 고치지 않음. 티켓마다 **해당 앱 저장소에 이슈·PR**을 만듦. PR 1개로 닫히지 않는 티켓(ADOPT-03·06·07)은 앱 저장소에서 화면별·컴포넌트별 이슈로 나눔(2026-10-22 명세 작성으로 확장)
+- 처리 구분(ADOPT-05~07의 기능 ID마다 아래 절에 적음): **유지**는 값을 이 문서에 확정해 둔 것(화면 적용은 `frontend_admin` 이슈), **폐기**는 0017로 근거가 없어져 하지 않음, **이관**은 `frontend_admin` 이슈에서 진행하고 확정된 것부터 `admin/`으로 옮김
 
-**범위:** frontend, frontend_admin
+**범위:** frontend(ADOPT-01·03·04), frontend_admin(ADOPT-02 글꼴 연결, 이관된 ADOPT-05~07)
 **범위 밖:** 화면 배치·흐름 재설계, 명세가 없는 페이지 전용 조각의 교체
 
 ---
@@ -31,19 +32,20 @@
 | ADOPT-01-03 | 전역 `outline: none`(`global.css.ts:49`) 제거, `:focus-visible` 적용 | 키보드 Tab 이동 시 버튼 포커스 표시 |
 | ADOPT-01-04 | `prefers-reduced-motion: reduce`일 때 전환 제거, 배경 장식 무한 애니메이션 5개 정지, 스피너 정지 이미지. 2026-10-22 PATTERN-03 작성으로 추가 | `home/patterns/accessibility.md` 2.4 규칙대로 OS 동작 줄이기 설정 시 움직임 없음 |
 
-## ADOPT-02 frontend_admin 토큰 연결
+## ADOPT-02 frontend_admin `core/` 글꼴 연결
+
+**목적:** 관리자 콘솔이 이 저장소에서 받는 것은 `core/` 글꼴(글꼴 스택, 굵기 300·400·600·700)뿐임(0017). 현재 패키지 `exports`에 `./core/*`가 없어 글꼴만 가져올 경로가 없으므로, `core/` export 추가(호환되는 추가, 새 이슈) 뒤에 연결함. 그 전까지 관리자 콘솔은 글꼴 값(Pretendard, 굵기 4종)을 앱에 직접 적음. 2026-12-05 기준 `core/` 글꼴 스택(`Pretendard, sans-serif`)은 두 앱의 실제 스택(`Pretendard Variable` 포함)과 달라 정정이 남아 있음(design-system#98 "앞으로 진행 순서" 2번)
 
 | 규모 | 선행 | Phase | 대상 저장소 |
 | --- | --- | --- | --- |
-| 몇 시간 | REPO-06 | 4 | `BOAZ-website/frontend_admin` |
+| 몇 시간 | `core/` export 추가(새 이슈, 티켓 아님) | 4 | `BOAZ-website/frontend_admin` |
 
 | 기능 ID | 기능 | 완료 확인 방법 |
 | --- | --- | --- |
-| ADOPT-02-01 | `npm install git+https://github.com/BOAZ-website/design-system.git#v0.1.1`(https 명시. `github:` 축약은 lockfile에 ssh 주소로 기록될 수 있어 CI `npm ci`가 실패할 수 있음). `src/app/styles/index.css`에서 `./tailwind.css` import 바로 뒤, `./theme.css` 앞에 `@import '@boaz/design-system/tailwind-theme.css'`를 둠(`theme.css`의 `:root`가 `--boaz-*`를 참조하므로 그보다 앞이어야 하고, `theme.css` 안은 `@custom-variant`로 시작해 `@import`를 둘 수 없음) | `npm ci`·`npm run build` 성공, 브라우저에서 `:root`에 `--boaz-*` 변수 존재 |
-| ADOPT-02-02 | 관리자 콘솔이 쓰는 토큰 범위를 `CLAUDE.md`에 적음. 쓰는 것: 팔레트 색 변수(`--boaz-color-palette-*`)를 `theme.css`의 shadcn 변수(`--primary` 등) 값으로만 참조. 시맨틱 색 변수(`--boaz-color-bg-*` 등)는 `theme.css`에서 관리자 값으로 덮어쓰는 용도로만 씀(패키지 컴포넌트 색 적용, 2026-10-30 정정). 쓰지 않는 것: 시맨틱 색 Tailwind 클래스(`bg-boaz-bg-*`·`text-boaz-fg-*` 등. 검정 바탕 홈페이지 값이라 화면 코드에서 쓰면 흰 글자·검정 면이 됨), `--spacing-boaz-*`·`--text-boaz-*`(px라 루트 14px 기준 rem 단계와 섞임), `rounded-boaz-*`(관리자는 `--radius` 계산값 사용). 컴포넌트 CSS 변수(`--boaz-button-*` 등)는 `theme.css` 덮어쓰기에만 씀 | 규칙 문서, `grep -rE 'boaz-(bg|fg|stroke|spacing|text|radius)' src --exclude=theme.css` 0건 |
+| ADOPT-02-01 | core export 추가 뒤 `npm install git+https://github.com/BOAZ-website/design-system.git#<core export가 들어간 태그>`(https 명시. `github:` 축약은 lockfile에 ssh 주소로 기록될 수 있어 CI `npm ci`가 실패할 수 있음)로 설치하고, `core/` 글꼴 값만 앱에서 가져옴. `home/` 토큰(`tailwind-theme.css` 등)은 설치·import하지 않음. 2026-10-21의 `./tailwind-theme.css` import 순서 규칙은 0017로 대체됨 | `npm ci`·`npm run build` 성공, 글꼴 스택과 굵기 4종이 `core/` 값과 같음, `:root`에 `--boaz-color-*` 등 `home/` 변수 없음 |
+| ADOPT-02-02 | 관리자 콘솔이 쓰는 범위를 `CLAUDE.md`에 적음: 쓰는 것은 `core/` 글꼴뿐. 팔레트·시맨틱 색·간격·radius·컴포넌트 CSS 변수는 쓰지 않음(관리자 값은 `theme.css`가 정함). 2026-10-21·10-30 정정의 "팔레트 변수 참조·시맨틱 색 덮어쓰기"는 0017로 대체됨 | 규칙 문서, `grep -rE 'boaz-' src` 0건(core export 연결 뒤 글꼴 import 제외) |
 
-- ADOPT-05는 이 티켓 뒤에 진행함. `theme.css` 값을 처음부터 팔레트 변수로 적어 같은 줄을 두 번 고치지 않음(2026-10-21 정정)
-- 위 purple 변수 이름은 TOKEN-01에서 확정됨
+- ADOPT-05는 이 티켓을 기다리지 않음(0017). `theme.css` 값은 팔레트 변수가 아니라 관리자 값으로 적음(2026-10-21 정정 "ADOPT-05는 이 티켓 뒤에 진행함"은 0017로 대체됨)
 
 ## ADOPT-03 frontend 값 불일치 정리
 
@@ -90,29 +92,52 @@
 
 ## ADOPT-05 frontend_admin 값 기준 확정
 
-**목적:** 관리자 콘솔 화면을 통일할 기준값을 정하고 `theme.css`와 규칙 문서에 반영함. 디자인팀에 관리자용 디자인을 요청할 수 없어 Figma 정식 색을 우선 쓰고, 없는 값만 대비 계산으로 정함(2026-10-11 결정). 2026-10-11 조사 기준 주 버튼 배경 5종(`bg-slate-900`·`bg-blue-600`·`bg-blue-500`·`bg-red-500`·`bg-purple-600`), `bg-primary` 사용 0건, `--primary`와 `--destructive`가 같은 값(`#ef4444`)
+**목적:** 관리자 콘솔 화면을 통일할 기준값을 정하고 `theme.css`와 규칙 문서에 반영함. 0017로 관리자 값은 `frontend_admin`(`docs/05-design-system.md`, `theme.css`)이 정하고 확정된 것부터 `admin/`으로 옮김. 아래 표의 값·완료 확인 방법은 이관 전 기록이며, 홈페이지 Figma 팔레트(Gray900, purple-200 등)에서 고르고 `var(--boaz-color-palette-*)`를 참조하던 부분은 0017로 대체됨. 2026-10-11 조사 기준 주 버튼 배경 5종(`bg-slate-900`·`bg-blue-600`·`bg-blue-500`·`bg-red-500`·`bg-purple-600`), `bg-primary` 사용 0건, `--primary`와 `--destructive`가 같은 값(`#ef4444`)
 
 | 규모 | 선행 | Phase | 대상 저장소 |
 | --- | --- | --- | --- |
-| 하루이틀 | ADOPT-02 | 4 | `BOAZ-website/frontend_admin` |
+| 하루이틀 | 없음(0017로 ADOPT-02 선행 삭제) | 4 | `BOAZ-website/frontend_admin` |
+
+| 기능 ID | 처리(0017) | 이유·대상 |
+| --- | --- | --- |
+| ADOPT-05-01 | 이관 | 회색 역할 값은 관리자 값이라 `frontend_admin#113`(`docs/05-design-system.md`)이 정함. "Figma 정식 회색"·팔레트 변수 참조 확인은 폐기 |
+| ADOPT-05-02 | 이관 | 강조색·포커스 링은 `frontend_admin#113`이 정하고 `theme.css` 반영은 `frontend_admin#114`. purple 팔레트 이름·팔레트 변수 참조 확인은 폐기 |
+| ADOPT-05-03 | 이관 | Figma 밖 값 7개 모두 관리자 값. 확정된 값부터 `admin/tokens/`로 옮김(#98 6번) |
+| ADOPT-05-04 | 이관 | 상태 표시 규칙은 `frontend_admin` 규칙 문서(`frontend_admin#113`)로 옮김 |
+| ADOPT-05-05 | 유지 | 2026-12-06 관리자 콘솔 값으로 확정(아래 표) |
+| ADOPT-05-06 | 이관 | `theme.css` 정리라 `frontend_admin#114` |
+| ADOPT-05-07 | 이관 | 규칙 문서 변경이라 `frontend_admin#113` |
 
 | 기능 ID | 기능 | 완료 확인 방법 |
 | --- | --- | --- |
-| ADOPT-05-01 | 바탕·회색 역할(Figma 정식 회색): 바탕·카드·팝업·입력 #FFFFFF(`--background`·`--card`·`--popover`·`--input`), 구분선·카드 테두리 #E6E6E6(Gray100, `--border`), 본문 글자 #1A1A1A(Gray900, `--foreground`, 흰 바탕 17.40:1), 보조 글자 #666666(Gray600, `--muted-foreground`, 5.74:1), 입력칸 테두리 #666666, 비활성 #B3B3B3(Gray300) 또는 투명도. #999999 이상 밝은 회색은 글자·입력 테두리에 쓰지 않음(흰 바탕 2.85:1). Tailwind slate는 쓰지 않음 | `theme.css` 회색이 모두 `var(--boaz-color-palette-gray-*)` 참조. 팔레트와 같은 hex 직접 기재 0건 |
-| ADOPT-05-02 | 강조색(Figma 보라): `--primary`·`--ring`·`--sidebar-primary`·`--sidebar-ring` #6250C7(Primary-subtle-purple, 팔레트 purple-200), hover #493C95(purple-300), `--primary-foreground` #FFFFFF. #7A64F9(purple-100)는 흰 글자 4.18:1로 일반 글자 AA(4.5:1) 미달이고 관리자 버튼은 `text-xs`·`text-sm`이라 큰 글자 예외가 적용되지 않음. #6250C7은 6.01:1, #493C95는 8.88:1. 포커스 링은 #6250C7 2px에 흰 간격 2px(`ring-offset-2`)를 둠(간격이 없으면 주 버튼 위에서 1.00:1). 전역 `outline-ring/50`은 반투명이라 불투명으로 바꿈 | `--primary`·`--ring`·`--sidebar-primary`·`--sidebar-ring`이 `var(--boaz-color-palette-purple-200)`, hover가 `var(--boaz-color-palette-purple-300)` 참조. `--primary`와 `--destructive` 값이 다름. `theme.css`에 `/50` 포커스 없음 |
-| ADOPT-05-03 | Figma에 없는 값 7개를 `theme.css`에 정함. 주석에 "Figma 밖 값, 2026-10-11 결정, 디자인팀 값이 생기면 교체"를 적음. 보조 면(표 머리글·hover·배지 바탕) #F5F5F5(`--muted`·`--secondary`, 흰색과 Gray100 사이 단계가 없어 추가), 위험 글자·버튼 #C92A2D(`--destructive`, Error-red #F96466을 어둡게 함. #F96466은 흰 바탕 2.98:1로 미달)와 위험 바탕 #FFF3F3, 성공 글자 #047857(`--success`, Tailwind emerald-700)과 바탕 #ECFDF5, 경고 글자 #B45309(`--warning`, Tailwind amber-700)와 바탕 #FFFBEB. 각 글자색은 흰색·#F5F5F5·자기 바탕 위에서 4.5:1 이상(위험 5.45·5.00·5.03, 성공 5.48·5.03·5.21, 경고 5.02·4.61·4.84) | `theme.css`에 7개 값과 출처 주석 |
+| ADOPT-05-01 | 바탕·회색 역할(이관 전 값): 바탕·카드·팝업·입력 #FFFFFF(`--background`·`--card`·`--popover`·`--input`), 구분선·카드 테두리 #E6E6E6(`--border`), 본문 글자 #1A1A1A(`--foreground`, 흰 바탕 17.40:1), 보조 글자 #666666(`--muted-foreground`, 5.74:1), 입력칸 테두리 #666666, 비활성 #B3B3B3 또는 투명도. #999999 이상 밝은 회색은 글자·입력 테두리에 쓰지 않음(흰 바탕 2.85:1). Tailwind slate는 쓰지 않음 | `theme.css` 회색이 위 값. 홈페이지 팔레트 변수(`--boaz-color-palette-*`) 참조는 하지 않음(0017로 대체) |
+| ADOPT-05-02 | 강조색(이관 전 값): `--primary`·`--ring`·`--sidebar-primary`·`--sidebar-ring` #6250C7, hover #493C95, `--primary-foreground` #FFFFFF. #7A64F9는 흰 글자 4.18:1로 일반 글자 AA(4.5:1) 미달이고 관리자 버튼은 `text-xs`·`text-sm`이라 큰 글자 예외가 적용되지 않음. #6250C7은 6.01:1, #493C95는 8.88:1. 포커스 링은 #6250C7 2px에 흰 간격 2px(`ring-offset-2`)를 둠(간격이 없으면 주 버튼 위에서 1.00:1). 전역 `outline-ring/50`은 반투명이라 불투명으로 바꿈 | `--primary`·`--ring`·`--sidebar-primary`·`--sidebar-ring`이 #6250C7, hover가 #493C95. `--primary`와 `--destructive` 값이 다름. `theme.css`에 `/50` 포커스 없음. 홈페이지 팔레트 변수 참조는 하지 않음(0017로 대체) |
+| ADOPT-05-03 | 관리자 값 7개를 `theme.css`에 정함(이관 전 기록: 주석 "Figma 밖 값, 2026-10-11 결정, 디자인팀 값이 생기면 교체". 0017로 관리자 값은 관리자 콘솔이 정함). 보조 면(표 머리글·hover·배지 바탕) #F5F5F5(`--muted`·`--secondary`, 흰색과 Gray100 사이 단계가 없어 추가), 위험 글자·버튼 #C92A2D(`--destructive`, Error-red #F96466을 어둡게 함. #F96466은 흰 바탕 2.98:1로 미달)와 위험 바탕 #FFF3F3, 성공 글자 #047857(`--success`, Tailwind emerald-700)과 바탕 #ECFDF5, 경고 글자 #B45309(`--warning`, Tailwind amber-700)와 바탕 #FFFBEB. 각 글자색은 흰색·#F5F5F5·자기 바탕 위에서 4.5:1 이상(위험 5.45·5.00·5.03, 성공 5.48·5.03·5.21, 경고 5.02·4.61·4.84) | `theme.css`에 7개 값과 출처 주석 |
 | ADOPT-05-04 | 상태는 색만으로 구분하지 않음. 배지·알림에 아이콘이나 문구("성공", "실패")를 함께 둠. 색각 이상 시뮬레이션에서 성공·위험·경고가 거의 같은 색으로 보임 | `CLAUDE.md` 규칙 |
-| ADOPT-05-05 | 모서리 기준: 입력·버튼 `rounded-sm`, 카드·표 `rounded-md`, 팝업 `rounded-lg`, `rounded-xl` 이상 쓰지 않음(출결 화면 기준). `--radius`에서 계산되는 값과 맞는지 확인. 토큰의 `rounded-boaz-sm`(12px) 등은 관리자에서 쓰지 않음(ADOPT-02-02). 2026-10-30 확인: `frontend_admin/CLAUDE.md`는 sm 4·md 6·lg 8px, `theme.css`의 `--radius` 계산값은 sm 6.5·md 8.5·lg 10.5px로 서로 다름. 이 티켓에서 하나로 정하고 컴포넌트 모서리 변수 덮어쓰기 값도 같이 정함 | 기준과 `--radius` 대응표 |
+| ADOPT-05-05 | 모서리 기준(2026-12-06 관리자 콘솔 값으로 확정): 클래스는 입력·버튼 `rounded-sm`, 카드·표 `rounded-md`, 팝업 `rounded-lg`, `rounded-xl` 이상 쓰지 않음(출결 화면 기준). 실제 크기는 `theme.css` `--radius`(0.75rem) 계산값 sm 6.5·md 8.5·lg 10.5px로 확정하며 4·6·8px이 아님(덮어쓰기 없음). 2026-10-30 확인에서 `frontend_admin/CLAUDE.md`의 sm 4·md 6·lg 8px와 `--radius` 계산값이 달랐던 것은 이 값으로 정리됨. 토큰의 `rounded-boaz-sm`(12px) 등은 관리자에서 쓰지 않음(ADOPT-02-02) | 기준과 `--radius` 대응표(6.5·8.5·10.5px) |
 | ADOPT-05-06 | 쓰지 않는 `.dark` 블록과 `@custom-variant dark` 줄 삭제(관리자 콘솔은 다크 모드를 켜는 코드가 없음) | `theme.css`에 `.dark` 없음 |
 | ADOPT-05-07 | 새 코드·수정 파일은 Tailwind 기본 팔레트(`slate-*`·`emerald-*` 등)와 `bg-white` 대신 시맨틱 클래스(`bg-background`·`bg-card`·`text-muted-foreground`·`text-destructive` 등)를 쓴다는 규칙을 CLAUDE.md에 추가. `src/shared/ui` 사용 현황 설명을 실제 import 현황에 맞게 고침 | 규칙 문서 |
 
 ## ADOPT-06 frontend_admin 화면 값 통일
 
-**목적:** ADOPT-05 기준값을 모든 화면에 적용함. 화면 단위로 이슈·PR을 나누고, 개발 중인 화면은 그 기능 PR이 머지된 뒤 진행함
+**목적:** ADOPT-05 기준값을 모든 화면에 적용함. 화면 단위로 이슈·PR을 나누고, 개발 중인 화면은 그 기능 PR이 머지된 뒤 진행함. 0017로 `frontend_admin`이 진행함(이슈 `frontend_admin#114`·`#115`·`#116` 등 화면별)
 
 | 규모 | 선행 | Phase | 대상 저장소 |
 | --- | --- | --- | --- |
 | 한 주 | ADOPT-05 | 4 | `BOAZ-website/frontend_admin` |
+
+| 기능 ID | 처리(0017) | 이유·대상 |
+| --- | --- | --- |
+| ADOPT-06-01 | 이관 | 화면 모서리, `frontend_admin#114`~`#116` 중 해당 화면 이슈 |
+| ADOPT-06-02 | 이관 | 상태 색, 같은 이슈들 |
+| ADOPT-06-03 | 이관 | 주 버튼 색, `frontend_admin#114`(공통 조각) |
+| ADOPT-06-04 | 이관 | 포커스 표시, `frontend_admin#114`(전역 포커스) |
+| ADOPT-06-05 | 이관 | 모달 오버레이, `frontend_admin#114`(공통 조각) |
+| ADOPT-06-06 | 유지 | 2026-12-06 확정: 드롭다운·팝업처럼 떠 있는 것에만 그림자, 카드·표·패널은 그림자 없음. 화면 적용은 `frontend_admin#115`·`#116` |
+| ADOPT-06-07 | 유지 | 2026-12-06 확정: 글자 단계 `text-xs` 12px ~ `text-2xl` 24px, 기본 글자 14px 유지(16px 배율, frontend_admin#111 머지됨). 화면 적용은 `frontend_admin#115`·`#116` |
+| ADOPT-06-08 | 이관 | 회색 직접 지정 치환, 화면별 이슈 |
+| ADOPT-06-09 | 이관 | hex 치환, 화면별 이슈 |
+| ADOPT-06-10 | 이관 | `index.css` 정리라 `frontend_admin#114`. `tailwind-theme.css` import 순서 제약은 패키지 `home/` 토큰을 설치하지 않으므로 폐기 |
 
 | 기능 ID | 기능 | 완료 확인 방법 |
 | --- | --- | --- |
@@ -121,17 +146,30 @@
 | ADOPT-06-03 | 주 버튼 배경 5종을 `bg-primary`로, 위험 버튼을 `bg-destructive`로 바꿈 | 주 버튼 용도의 `bg-slate-900`·`bg-blue-600`·`bg-blue-500`·`bg-purple-600` 0건 |
 | ADOPT-06-04 | 입력 포커스 표시를 `--ring`(ADOPT-05-02) 한 가지로 통일. `CreateButton`의 `ring-slate-300`(흰 바탕 약 1.5:1) 포함 | `grep -rE -e 'focus:border-slate-400' -e 'focus:border-blue-500' src` 0건 |
 | ADOPT-06-05 | 모달 오버레이 배경(현재 14종)과 폭을 `modalStyles` 정의값으로 통일 | 오버레이 배경 1종 |
-| ADOPT-06-06 | 그림자: 팝업 `shadow-2xl`, 카드 `shadow-2xs` | 카드에 `shadow-xl`·`shadow-2xl` 0건 |
-| ADOPT-06-07 | 임의 글자 크기(`text-[11px]` 등)를 `text-xs`·`text-sm` 등 기본 단계로 바꿈. 관리자 기본 글자 14px 기준이라 `text-base` 이상으로 키우지 않음 | `grep -rE 'text-\[[0-9]+px\]' src` 0건 |
+| ADOPT-06-06 | 그림자(2026-12-06 확정): 드롭다운·팝업처럼 떠 있는 것에만 씀. 카드·표·패널은 그림자 없음 | 카드·표·패널에 `shadow-*` 0건 |
+| ADOPT-06-07 | 임의 글자 크기(`text-[11px]` 등)를 기본 단계로 바꿈(2026-12-06 확정). 글자 단계는 `text-xs` 12px ~ `text-2xl` 24px(16px 배율, frontend_admin#111 머지됨), 기본 글자는 14px 유지 | `grep -rE 'text-\[[0-9]+px\]' src` 0건 |
 | ADOPT-06-08 | 회색 직접 지정을 시맨틱 클래스로 바꿈: `bg-white` → `bg-card`, `bg-slate-50`·`bg-slate-100` → `bg-background` 또는 `bg-muted`(쓰인 자리에 따라 판단, 일괄 치환 금지), `text-slate-400`(244곳, 흰 바탕 2.56:1 미달)·`text-slate-500` → `text-muted-foreground`, 나머지 `slate-*` 글자·테두리 → `text-foreground`·`border-border` | `grep -rE 'slate-[0-9]' src` 0건 |
 | ADOPT-06-09 | 하드코딩 hex를 시맨틱 클래스·CSS 변수로 바꿈(인라인 `style` 포함) | `grep -rE '#[0-9a-fA-F]{6}' src --include='*.tsx'` 0건 |
 | ADOPT-06-10 | 치환이 끝난 뒤 Tailwind 기본 팔레트를 막음. `@theme { --color-*: initial; }`를 `index.css`의 `tailwind-theme.css` import보다 **앞**에 두고(뒤에 두면 `--color-boaz-*` 전체가 지워짐), `--color-white`·`--color-black`은 다시 선언함(`bg-white`·`bg-black/50` 오버레이가 사라지지 않게). 그 뒤 시맨틱 색을 선언함. 치환 전에 넣으면 클래스가 사라져 화면이 깨지므로 마지막에 넣음. ESLint(`eslint.config.js`, CI `lint.yml`)가 있으므로 `no-restricted-syntax`로 `slate-*` 클래스를 막는 방법도 검토함 | `bg-slate-100`을 새로 쓰면 스타일이 적용되지 않음, `bg-boaz-palette-purple-200`·`bg-white` 클래스는 생성됨, `npm run build` 성공 |
 
-## ADOPT-07 frontend_admin 공용 컴포넌트
+## ADOPT-07 frontend_admin 공용 조각
 
-**목적:** 화면마다 직접 마크업한 버튼·입력·모달·표를 공용 컴포넌트로 바꿈. 명세가 있는 종류(버튼, 입력·셀렉트, 모달, 카드·태그, 탭, 페이지 이동)는 패키지 컴포넌트(COMPONENT-19~26·30)를 쓰고, 명세가 없는 관리자 전용 종류(표, 빈 상태·불러오기 실패 안내, 날짜 입력)만 `frontend_admin`의 `src/shared/ui`에 만듦(2026-10-30 정정). 컴포넌트별로 이슈·PR을 나눔
+**목적:** 화면마다 직접 마크업한 버튼·입력·모달·표를 공용 조각으로 바꿈. 0017로 관리자 조각은 패키지 컴포넌트(COMPONENT-19~26·30)로 교체하지 않고, `frontend_admin`의 `src/shared/ui/<이름>/`에서 정리한 뒤 확정된 조각부터 `admin/components/<이름>.md` 명세와 `admin/src/components/<이름>/` 코드로 옮김(design-system#98 "앞으로 진행 순서" 4·5번). 조각별로 이슈·PR을 나눔. 아래 표는 이관 전 기록이며 패키지 컴포넌트로 교체한다는 내용은 0017로 대체됨(2026-10-30 정정 폐기)
 
-- 색·크기: ADOPT-05 기준을 따르며 COMPONENT 명세를 따르지 않음. 패키지 컴포넌트에는 `theme.css`에서 시맨틱 색 변수와 컴포넌트 크기 변수를 덮어써 적용함(`docs/wbs/30-component.md` "관리자 콘솔 적용 방식", 2026-10-30 결정)
+| 기능 ID | 처리(0017) | 이유·대상 |
+| --- | --- | --- |
+| ADOPT-07-01 | 이관 | `src/shared/ui` 정리 결정, `frontend_admin`(#98 4번) |
+| ADOPT-07-02 | 이관 | 패키지 `Button` 교체는 폐기. 버튼 조각은 `src/shared/ui`에서 정리 |
+| ADOPT-07-03 | 이관 | 패키지 `TextField`·`Select` 교체는 폐기. 입력·셀렉트·날짜 입력 조각은 `src/shared/ui`에서 정리 |
+| ADOPT-07-04 | 이관 | 패키지 `Modal` 교체는 폐기. 모달 조각은 `src/shared/ui`에서 정리(`role="dialog"` 규칙은 유지) |
+| ADOPT-07-05 | 이관 | 표 조각, `src/shared/ui` |
+| ADOPT-07-06 | 이관 | 패키지 `Card`·`Tag` 교체는 폐기. 카드·태그·배지 조각은 `src/shared/ui`에서 정리 |
+| ADOPT-07-07 | 이관 | 빈 상태·불러오기 실패 안내 조각, `src/shared/ui` |
+| ADOPT-07-08 | 이관 | 패키지 `Tab` 교체는 폐기. 탭 조각은 `src/shared/ui`에서 정리 |
+| ADOPT-07-09 | 이관 | 패키지 `Pagination` 교체는 폐기. 페이지 이동 조각은 `src/shared/ui`에서 정리 |
+
+- 정리가 끝나 확정된 조각은 `admin/`으로 옮김. 시작 조건은 그 조각을 쓰는 화면이 모두 완성되고 다음 화면에서 모양을 바꿀 계획이 없을 때(#98 5번)
+- 색·크기: ADOPT-05 기준을 따르며 COMPONENT 명세를 따르지 않음. 패키지 컴포넌트에 시맨틱 색·크기 변수를 덮어써 적용하는 방식(`docs/wbs/30-component.md` "관리자 콘솔 적용 방식", 2026-10-30 결정)은 0017로 대체됨
 - 크기 단계: 관리자 루트 글자 크기가 14px라 Tailwind rem 값이 16px 기준보다 작게 그려짐(`h-9` 31.5px, `h-10` 35px, 입력에 가장 많은 `px-3 py-2`는 약 37px). 버튼은 `h-9`(31.5px)·`h-8`(28px), 입력은 약 35~37px가 실측값임. 기본값은 `:root`, 다른 크기는 그 자리 클래스로 지정함. 최종 단계 수는 ADOPT-06에서 정함
 - 동작·접근성(키보드, 포커스, role): 같은 종류의 COMPONENT 명세가 `review` 이상이면 그 Accessibility 절을 따름
 - 해당 COMPONENT 명세가 아직 없으면: ADOPT-07 이슈에 정한 동작을 그 COMPONENT 명세 작성 때 입력으로 씀
@@ -140,7 +178,7 @@
 
 | 규모 | 선행 | Phase | 대상 저장소 |
 | --- | --- | --- | --- |
-| 한 주 | ADOPT-06, COMPONENT-19~26·30(해당 컴포넌트가 들어간 버전) | 4 | `BOAZ-website/frontend_admin` |
+| 한 주 | ADOPT-06(0017로 COMPONENT-19~26·30 선행 삭제) | 4 | `BOAZ-website/frontend_admin` |
 
 | 기능 ID | 기능 | 완료 확인 방법 |
 | --- | --- | --- |

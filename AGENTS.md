@@ -74,8 +74,8 @@
 
 ## 원칙
 
-- 이 저장소는 **기준(토큰·명세)과 두 앱이 함께 쓰는 React 컴포넌트**를 만듭니다. 소비 앱(`frontend`, `frontend_admin`) 코드는 여기서 고치지 않고, 각 앱 저장소에 이슈를 따로 냅니다.
-- 원천은 `core/tokens/`(공통 글꼴), `home/tokens/`, `home/components/`와 `home/patterns/`(명세), `home/src/`(컴포넌트 코드)입니다. 관리자 콘솔도 `home/` 토큰을 쓰고 관리자 전용 값은 `frontend_admin`의 `theme.css`에 둡니다. `admin/`은 비어 있으며 범위는 관리자 콘솔 오픈 뒤 정합니다([`admin/README.md`](./admin/README.md)). `dist/`는 생성물이므로 직접 고치지 않습니다.
+- 이 저장소는 **홈페이지 기준(토큰·명세)과 React 컴포넌트, 두 앱이 함께 쓰는 글꼴(`core/`)**을 만듭니다. 소비 앱(`frontend`, `frontend_admin`) 코드는 여기서 고치지 않고, 각 앱 저장소에 이슈를 따로 냅니다.
+- 원천은 `core/tokens/`(공통 글꼴), `home/tokens/`, `home/components/`와 `home/patterns/`(명세), `home/src/`(컴포넌트 코드)입니다. 두 앱이 함께 쓰는 것은 `core/` 글꼴뿐입니다(engineering-playbook 결정 0017). 관리자 값·화면 조각은 확정 전까지 `frontend_admin`(`docs/05-design-system.md`, `theme.css`, `src/shared/ui/`)이 정하고, 확정된 것부터 `admin/`으로 옮깁니다([`admin/README.md`](./admin/README.md)). `dist/`는 생성물이므로 직접 고치지 않습니다.
 - 공개 저장소입니다. 개인 정보(지원자 이름·이메일 등)·시크릿을 문서나 이미지에 넣지 않습니다. 외부 자료는 출처와 라이선스를 적습니다.
 
 ## 토큰 작업 절차
@@ -110,8 +110,8 @@
    - `AllStates`에서 hover·press·focus-visible을 고정해 보일 때는 CSS에 별도 선택자나 `data-*` 속성을 만들지 않고 `storybook-addon-pseudo-states`의 `parameters.pseudo`(`hover`·`active`·`focusVisible`에 셀 id 선택자 배열)를 씁니다. 컴포넌트 CSS에는 실제 의사 클래스(`:hover`·`:active`·`:focus-visible`)만 둡니다.
    - 참·거짓 상태를 나타내는 `data-*` 속성은 켜져 있으면 `''`(속성만 있음), 꺼져 있으면 속성을 빼서 렌더링하고, CSS는 `[data-x]`로 고릅니다. `data-x="false"`는 쓰지 않습니다.
    - 컴포넌트 CSS 변수 목록은 `parameters.docs.description.component`에 표로 적습니다.
-   - 툴바 "바탕"에서 홈페이지(검정)와 관리자(흰색)를 전환해 두 바탕에서 모두 확인합니다. 관리자 색·크기 덮어쓰기 값은 `.storybook/admin-preset.css`에 있고, 컴포넌트를 구현하면 명세 9절의 크기 변수를 컴포넌트별 주석 소절로 묶어 추가합니다. 이 값은 Storybook 전용이며 패키지에 넣지 않습니다.
-   - 바탕 전환은 `html`에도 `data-boaz-theme`을 붙이므로 Modal처럼 포털로 그리는 컴포넌트도 따로 설정하지 않아도 관리자 덮어쓰기가 적용됩니다.
+   - 홈페이지(검정) 바탕에서 확인합니다. 툴바 "바탕"의 관리자(흰색) 전환과 `.storybook/admin-preset.css`는 관리자 콘솔이 `home/` 컴포넌트를 쓰지 않게 되어(결정 0017) design-system#98 "앞으로 진행 순서" 7번에서 `Home/*`·`Admin/*` 목록으로 나누며 정리합니다. 정리 전에는 관리자 덮어쓰기 값을 새로 추가하지 않습니다.
+   - 정리 전까지 바탕 전환은 `html`에도 `data-boaz-theme`을 붙이므로 Modal처럼 포털로 그리는 컴포넌트도 따로 설정하지 않아도 같은 바탕이 적용됩니다.
    - 접근성 패널은 위반을 표시만 합니다(`a11y.test: 'todo'`). COMPONENT-33까지 구현한 뒤 알려진 대비 미달 story만 예외로 두고 `'error'`로 바꿉니다.
 5. 공개할 컴포넌트는 `home/src/index.ts`에서 export합니다. 컴포넌트 CSS는 `dist/home/styles.css` 하나로 묶여 나옵니다.
 6. `npm run typecheck`, `npm test`, `npm run build`, `npm run build-storybook`이 통과해야 합니다(`storybook-static/`은 커밋하지 않음). `npm run build`는 토큰(`dist/home/tokens.*`)과 컴포넌트(`dist/home/index.js`, `index.d.ts`, `styles.css`)를 함께 만들며, 이 `dist/`를 같은 커밋에 넣습니다. CI `Tokens Build`가 `dist/`가 다르면 실패시킵니다.

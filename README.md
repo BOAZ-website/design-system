@@ -2,7 +2,7 @@
 
 # BOAZ Design System
 
-BOAZ 공개 홈페이지와 관리자 콘솔이 함께 쓰는 디자인 언어입니다. 디자인 토큰과 컴포넌트·패턴 명세를 단일 원천(Single Source of Truth)으로 관리하고, Style Dictionary로 빌드해 CSS 변수와 Tailwind 테마로 배포합니다. 명세를 토대로 두 앱이 함께 쓰는 React 컴포넌트도 이 저장소에서 구현합니다(Phase 2부터).
+BOAZ 공개 홈페이지의 디자인 언어와, 홈페이지·관리자 콘솔이 함께 쓰는 글꼴입니다. 디자인 토큰과 컴포넌트·패턴 명세를 단일 원천(Single Source of Truth)으로 관리하고, Style Dictionary로 빌드해 CSS 변수와 Tailwind 테마로 배포합니다. 명세를 토대로 홈페이지 React 컴포넌트도 이 저장소에서 구현합니다(Phase 2부터).
 
 ## Architecture
 
@@ -14,7 +14,7 @@ home/src/ (React 컴포넌트)                                          ├─�
                                                                     └── index.js, styles.css  컴포넌트
 ```
 
-저장소는 공통 `core/`(글꼴)와 홈페이지 폴더 `home/`, 관리자 폴더 `admin/`으로 나뉩니다. 관리자 콘솔도 `home/` 토큰을 쓰므로 `admin/`은 비어 있고, 범위는 관리자 콘솔 오픈 뒤 정합니다([`admin/README.md`](./admin/README.md)).
+저장소는 공통 `core/`(글꼴)와 홈페이지 폴더 `home/`, 관리자 폴더 `admin/`으로 나뉩니다. 두 앱이 함께 쓰는 것은 `core/` 글꼴뿐이고, 관리자 콘솔은 `home/` 토큰을 쓰지 않습니다. 관리자 값·화면 조각은 확정 전까지 `frontend_admin`이 정하고 확정된 것부터 `admin/`으로 옮깁니다([`admin/README.md`](./admin/README.md), engineering-playbook 결정 0017).
 
 ```text
 core/tokens/font.json     공통 글꼴 (글꼴 스택, 굵기)
@@ -23,7 +23,7 @@ home/components/          홈페이지 컴포넌트 명세
 home/patterns/            홈페이지 패턴과 가이드라인
 home/docs/                홈페이지 디자인 참조
 home/src/                 홈페이지 React 컴포넌트
-admin/                    관리자 콘솔 범위 결정 전까지 비워 둠
+admin/                    관리자 콘솔의 확정된 값·조각을 옮기는 자리(지금은 비어 있음)
 ```
 
 ## Foundations
@@ -62,7 +62,7 @@ import { vars } from '@boaz/design-system/home/tokens';
 vars.color.palette.purple[100]; // "var(--boaz-color-palette-purple-100)"
 ```
 
-크기·행간·간격·radius 토큰은 px입니다. 두 앱의 루트 글꼴 크기가 달라(frontend 10px, frontend_admin 14px) rem을 쓰면 같은 토큰이 앱마다 다른 크기로 보이기 때문입니다. 브라우저 확대는 px에도 적용됩니다.
+크기·행간·간격·radius 토큰은 px입니다. 두 앱의 루트 글꼴 크기가 달라(frontend 10px, frontend_admin 14px) rem을 쓰면 같은 값이 앱마다 다른 크기로 보이기 때문입니다. 이 토큰은 `home/`용이며 관리자 콘솔은 쓰지 않습니다. 브라우저 확대는 px에도 적용됩니다.
 
 ## Documentation
 
