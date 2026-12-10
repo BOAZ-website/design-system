@@ -6,6 +6,7 @@
 토큰 이름은 `home/tokens/`·`dist/home/`의 현재 이름 기준임.
 각 값 옆에 출처(Figma 노드 ID 또는 저장소 루트 기준 코드 경로와 줄)를 적음. Figma 값과 코드 값이 다르면 둘 다 적고 어느 쪽인지 표시.
 확인되지 않은 값은 "미확인"으로 표시.
+이전 웹사이트 TF의 디자인 시스템 문서(Notion "3. 디자인 시스템", 2026-07-12, 비공개)는 `frontend` 코드를 설명한 문서라 값의 출처로 쓰지 않음. 그 문서에 적힌 값은 이 문서의 코드 출처와 같음(2026-12-10 비교).
 
 ## 1. Color System
 
@@ -731,7 +732,8 @@ keyframes(`:3-19`)
 | 체크박스 색 | `accentColor: '#7964F9'`(오타) | #7A64F9 | `frontend/src/widgets/apply/ui/agreement-step/agreement-step.css.ts:78`, ADOPT-03-05 |
 | Text 1 굵기 | `text_rg_14` 400(fontWeight에 300 없음, 약 28곳) | 300 | `frontend/src/shared/styles/typography.css.ts:168-173`, `font.css.ts:26-31`. 명세는 라이브 값 14/400을 `raw:14px/400`으로 채택(2026-10-22), 정리 대상 아님 |
 | Body 4 Paragraph 행간 | lineHeight.card 1.6 = 28.8px | 30px | `frontend/src/shared/styles/typography.css.ts:119-124`, `font.css.ts:37`, ADOPT-03-08 |
-| 쓰지 않는 스타일 | `display1_bd_80`, `h1_md_40`(참조 0건), `form-header` 폴더(참조 여부 미확인) | 해당 없음 | `frontend/src/shared/styles/typography.css.ts:7,39`, ADOPT-03-06 |
+| 쓰지 않는 스타일 | `display1_bd_80`, `h1_md_40`(참조 0건), `form-header` 폴더(참조 여부 미확인), `fontSize` 32·38(참조 0건) | 해당 없음 | `frontend/src/shared/styles/typography.css.ts:7,39`, `font.css.ts:18,20`, ADOPT-03-06 |
+| 테마 전환 | `ThemeProvider`가 `localStorage` `boaz-theme` 값, 없으면 `prefers-color-scheme`으로 `html`에 `dark`/`light` 클래스를 붙임. `useTheme()` 호출 0건, `lightColors = darkColors`, `:root.light` 테마는 주석 처리 | 다크만 있음. 라이트모드는 범위 밖(`docs/wbs/20-token.md` 범위 밖) | `frontend/src/app/providers/theme-provider.tsx:16-30`, `src/shared/styles/color.css.ts:29`, `theme.css.ts:30`. 정리 대상 아님(2026-12-10 확인) |
 | 프로젝트 썸네일 radius | 16 | 20 | `frontend/src/shared/components/archive/project-card.css.ts:45,52` |
 | 활동사진 hover | 보더 + 그라데이션 | 그라데이션 바탕·보더(`5236:823`). 0.6은 썸네일 자리 채움(2026-10-22 Figma 재확인으로 정정) | `frontend/src/shared/components/archive/active-card.css.ts:22-32` |
 | reduced-motion | 코드 미대응 | PATTERN-03-04 요구 | `frontend/src` 전체 0건 |
