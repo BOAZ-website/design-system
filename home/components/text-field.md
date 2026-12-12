@@ -161,10 +161,10 @@ single-line·dropdown-trigger·paragraph 공통. label은 field 위 고정이라
 - 입력 글자색: 라이브(코드) 한 줄·문단 모두 `color.palette.gray.100` (#E6E6E6), invalid에서도 바뀌지 않음. Figma 한 줄 #FFFFFF·입력 에러 빨강에서 코드 값으로 바꿈(2026-10-22 라이브 기준으로 정정)
 - 값 있음·invalid의 hover 없음(rest 유지). Filled 세트 10개 모두 Hover 변형이 없고 reactions가 클릭(ON_CLICK) → Focus뿐임. 빈 값(Empty) 세트만 hover(ON_HOVER)가 있음. 입력 에러 2007:3425도 변형 없음
 - 문단형 completed rest: 라이브(코드) 보라 보더·보라 counter(Figma 2009:3440과 같음)(2026-10-22 라이브 기준으로 정정)
-- completed와 focus의 보더 색이 같음. focus는 label 색(`color.fg.brand`)으로 구분됨
+- completed와 focus의 보더 색이 같음. focus는 밑줄 굵기(2px)와 label 색(`color.fg.brand`)으로 구분됨
 - 문단형 label: Figma 문단형은 질문 제목이 필드 밖에 있어 필드 안 label이 placeholder 문구로만 쓰임(2009:3439 "Placeholder"). 축소 이동은 하지 않음. 접근 이름은 질문 제목 `<label>`로 줌(7절)
 - 포커스 트리거(underline): `:focus-within`(root 기준). 텍스트 입력은 포인터 클릭에도 키보드 입력이 필요하므로 `:focus-visible`과 구분하지 않음
-- 포커스 표시(underline): outline을 그리지 않고 아래쪽 보더 `color.stroke.brand` (#7A64F9) + label 색·위치 변화로 표시함. 드롭다운 결합형 트리거도 같음
+- 포커스 표시(underline): outline을 그리지 않고 아래쪽 보더 `color.stroke.brand` (#7A64F9) 1px에 아래 그림자 `raw:1px`을 더한 밑줄 2px + label 색·위치 변화로 표시함. invalid는 그림자도 `color.stroke.critical` (#F96466). 강제 색상 모드는 그림자가 지워지므로 outline `Highlight` 2px, offset 2px로 표시함. 드롭다운 결합형 트리거도 같음(2026-12-12 결정, 코드 `src/shared/components/textfield/textfield.css.ts`)
 - 비동기 상태(pending·loading): 해당 없음. 입력 필드는 요청을 일으키지 않음. 제출 중 표시는 버튼(COMPONENT-01)이 담당
 - underline에 disabled 행을 두지 않음: Figma 텍스트 필드 세트 전부와 최신 지원 폼 화면(8801:6062)에 비활성 입력이 없음(확인됨). frontend에도 없고 지원서에 사용처가 없음. 필요해지면 그때 정의함
 - selected 행을 두지 않음: 선택 상태는 드롭다운 옵션(COMPONENT-03)의 상태임. 값이 선택된 트리거는 completed 행을 씀
@@ -236,7 +236,7 @@ single-line·dropdown-trigger·paragraph 공통. label은 field 위 고정이라
 | aria | invalid일 때 `aria-invalid="true"`. message·counter의 id를 `aria-describedby`로 연결. 필수는 `required`(또는 `aria-required="true"`). message 영역은 `aria-live="polite"`로 두어 나타날 때 읽힘. counter는 실시간 낭독하지 않음(초과 시 message로 알림). 경고 아이콘은 `aria-hidden="true"`. box도 같음. box chevron은 `aria-hidden="true"` | Figma 없음(추정) |
 | 대비 | 기준: 글자 4.5:1, UI 요소 3:1<br>빈 값 label·보더 #999999 / #000000: 7.37<br>hover·값 있음 label #FFFFFF / #000000: 21.00<br>입력 글자 #E6E6E6 / #000000: 16.83, invalid 바탕 #190A0A 위 15.45<br>focus·completed 보더, focus label·counter #7A64F9 / #000000: 5.02(14px 포함 통과)<br>invalid label·message·보더 #F96466 / #190A0A: 6.47, 보더 / #000000: 7.04<br>focus 보더 대 빈 값 보더 색 차이 1.47:1로 작음. 라벨 위치·크기 변화가 함께 일어나 포커스가 구분됨<br>box(검정 캔버스 위, 2026-10-30 계산): 보더 `color.stroke.neutral` #999999 / #000000 7.37(UI 3:1 통과), label·input `color.fg.default` #FFFFFF / #000000 21.00, placeholder·chevron `color.fg.muted` #999999 / #000000 7.37, 포커스 링 `color.stroke.focus` #68CBEC / #000000 11.34, invalid 보더·message `color.fg.critical` #F96466 / #000000 7.04. disabled(#333333 보더 1.66, #999999 글자)는 비활성 예외<br>box 관리자 덮어쓰기 값(흰 바탕 위, 9절): 보더 #666666 5.74, 글자 #1A1A1A 17.40, placeholder #666666 5.74, 포커스 링 #6250C7 6.01, invalid #C92A2D 5.45 | `docs/wbs/20-token.md` 대비표, 계산값 |
 | 터치 영역 | 최소 24×24: 통과(높이 56~60, 폭 108 이상)<br>모바일 권장 44×44: 통과<br>box를 관리자 크기(9절, 36·40)로 덮어써도 24 이상 | WCAG 2.2 2.5.8 |
-| 포커스 링 | outline 대신 아래쪽 보더 `color.stroke.brand` (#7A64F9) 1px + label 이동. 1px 유지(2026-10-23 결정. 보더 대 검정 5.02와 label 이동으로 SC 2.4.7·1.4.11 충족, 2px는 AA 범위 밖. `home/patterns/accessibility.md` 2.2 알려진 미달). 드롭다운 결합형도 같음. 흰 표면 위 필드는 없음<br>box: field에 outline `color.stroke.focus` (#68CBEC) 2px, offset 2px. 굵기·간격은 고정이고 관리자 콘솔은 색만 덮어씀(2026-10-30 결정) | Figma 5239:3993, `home/patterns/accessibility.md` 2.1 |
+| 포커스 링 | outline 대신 아래쪽 보더 `color.stroke.brand` (#7A64F9) 1px + 아래 그림자 1px(합계 2px) + label 이동. 2px(2026-12-12 결정. 2026-10-23의 1px 유지를 바꿈. completed·invalid에서도 굵기로 포커스를 구분함. `home/patterns/accessibility.md` 2.1). 강제 색상 모드는 outline `Highlight` 2px. 드롭다운 결합형도 같음. 흰 표면 위 필드는 없음<br>box: field에 outline `color.stroke.focus` (#68CBEC) 2px, offset 2px. 굵기·간격은 고정이고 관리자 콘솔은 색만 덮어씀(2026-10-30 결정) | Figma 5239:3993, `home/patterns/accessibility.md` 2.1 |
 | 비활성 표시 | underline: 해당 없음(4절, disabled 행 없음)<br>box: 네이티브 `disabled`. 보더·글자 색 변화와 함께 커서 `not-allowed`(색만으로 구분하지 않음) | Figma 없음(추정) |
 
 ## 8. Do / Don't
@@ -275,6 +275,7 @@ single-line·dropdown-trigger·paragraph 공통. label은 field 위 고정이라
 | 10px(명세 `spacing.2` 8px) | label·input 간격 | Figma 5946:10316, Figma 7578:14679 | 불필요(`docs/wbs/20-token.md` 실측 → 단계 표) |
 | 60px, 56px | field 높이(데스크톱, 모바일) | Figma 5152:8979, Figma 7578:14644 | 불필요 |
 | 1px | 아래쪽 보더 굵기 | Figma 5152:8979 | 불필요 |
+| `raw:1px` | underline 포커스 아래 그림자(`box-shadow: 0 1px 0 0`, 보더 1px과 합쳐 밑줄 2px). invalid는 `color.stroke.critical` | 2026-12-12 결정(BOAZ-website/frontend#268), 코드 `src/shared/components/textfield/textfield.css.ts` | 불필요(접근성 값이라 변수로 열지 않음) |
 | 24px | message 줄 높이 | Figma 2007:3426 | 불필요 |
 | 16px | 경고 아이콘 크기 | Figma 2007:3426 | 불필요 |
 | `raw:14px/400` | message·counter 글자(데스크톱·모바일). `typography.text-1`은 14/300. Figma counter는 14 ExtraLight(200) | 코드 `src/shared/components/textfield/text-counter.css.ts`, 코드 `src/widgets/apply/ui/personal-info-section.css.ts` | 필요 여부 별도 이슈 |

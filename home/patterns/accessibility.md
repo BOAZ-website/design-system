@@ -37,10 +37,10 @@ last_updated: 2026-10-23
 | 숨긴 input(radio) | input이 아니라 보이는 원에 `input:focus-visible + circle`로 그림. 전역 `outline: none`이 input에 걸려도 영향 없게 함 | `home/components/radio.md` 4·7절 |
 | checkbox | input을 숨기지 않고 `appearance: none`으로 그린 input 자체에 outline을 그림. 전문 보기 토글도 각각 그림 | `home/components/checkbox.md` 2·4절 |
 | 카드 | 카드 모서리를 따라 `::after`에 `border-radius: inherit`로 그림. 제목 `<a>` 자체 outline은 지움(링 이중 방지) | `home/components/card.md` 7절 |
-| 텍스트 필드(예외) | underline 모양: outline 대신 아래쪽 보더 `color.stroke.brand` (#7A64F9) 1px + label 이동·축소·`color.fg.brand`. 드롭다운 결합형도 같음. box 모양(관리자 콘솔용, 2026-10-30 추가)은 예외 없이 outline `color.stroke.focus` 2px, offset 2px | `home/components/text-field.md` 7절 |
+| 텍스트 필드(예외) | underline 모양: outline 대신 아래쪽 보더 `color.stroke.brand` (#7A64F9) 1px + 아래 그림자 1px(합계 2px) + label 이동·축소·`color.fg.brand`. 강제 색상 모드는 그림자가 지워져 outline `Highlight` 2px, offset 2px. 드롭다운 결합형도 같음. box 모양(관리자 콘솔용, 2026-10-30 추가)은 예외 없이 outline `color.stroke.focus` 2px, offset 2px | `home/components/text-field.md` 7절 |
 | select option | 링 없음. 활성 바탕으로 표시(`aria-activedescendant`) | `home/components/select.md` 7절 |
 
-- 텍스트 필드 예외의 한계: focus 보더와 빈 값 보더의 색 차이가 1.47로 작음. 색 조합으로는 3:1을 만들 수 없음(빈 값 보더를 어둡게 하면 보라와의 차이가 1.37로 더 줄어듦). focus 보더 대 검정 5.02라 SC 1.4.11은 통과하고, label 이동·색 변화와 함께 SC 2.4.7(포커스 표시)을 충족함. 상태 간 대비를 보는 SC 2.4.13(포커스 모양)은 AAA라 범위 밖. focus 보더는 1px로 유지함(2026-10-23 결정. AA를 충족하고 2px 확대는 접근성 수정 범위 밖)
+- 텍스트 필드 예외의 한계: focus 보더와 빈 값 보더의 색 차이가 1.47로 작음. 색 조합으로는 3:1을 만들 수 없음(빈 값 보더를 어둡게 하면 보라와의 차이가 1.37로 더 줄어듦). focus 보더 대 검정 5.02라 SC 1.4.11은 통과하고, label 이동·색 변화와 함께 SC 2.4.7(포커스 표시)을 충족함. 상태 간 대비를 보는 SC 2.4.13(포커스 모양)은 AAA라 범위 밖. focus 밑줄은 2px로 그림(2026-12-12 결정, 2026-10-23의 1px 유지 결정을 바꿈). completed·invalid는 보더 색이 focus 색과 같아 1px로는 보더 모양이 바뀌지 않으므로 굵기로 포커스를 구분함(BOAZ-website/frontend#268)
 - SC 번호 정정(2026-10-22): SC 2.4.11은 Focus Not Obscured(Minimum, 포커스된 요소가 가려지지 않음)이고 포커스 모양 기준은 SC 2.4.13(AAA)임. 이전 표기 "SC 2.4.11(포커스 표시)"는 오기
 
 ### 2.2 PATTERN-03-02 대비
