@@ -164,7 +164,7 @@ single-line·dropdown-trigger·paragraph 공통. label은 field 위 고정이라
 - completed와 focus의 보더 색이 같음. focus는 밑줄 굵기(2px)와 label 색(`color.fg.brand`)으로 구분됨
 - 문단형 label: Figma 문단형은 질문 제목이 필드 밖에 있어 필드 안 label이 placeholder 문구로만 쓰임(2009:3439 "Placeholder"). 축소 이동은 하지 않음. 접근 이름은 질문 제목 `<label>`로 줌(7절)
 - 포커스 트리거(underline): `:focus-within`(root 기준). 텍스트 입력은 포인터 클릭에도 키보드 입력이 필요하므로 `:focus-visible`과 구분하지 않음
-- 포커스 표시(underline): outline을 그리지 않고 아래쪽 보더 `color.stroke.brand` (#7A64F9) 1px에 아래 그림자 1px을 더한 밑줄 2px + label 색·위치 변화로 표시함. invalid는 그림자도 `color.stroke.critical` (#F96466). 강제 색상 모드는 그림자가 지워지므로 outline `Highlight` 2px, offset 2px로 표시함. 드롭다운 결합형 트리거도 같음(2026-12-12 결정, 코드 `src/shared/components/textfield/textfield.css.ts`)
+- 포커스 표시(underline): outline을 그리지 않고 아래쪽 보더 `color.stroke.brand` (#7A64F9) 1px에 아래 그림자 `raw:1px`을 더한 밑줄 2px + label 색·위치 변화로 표시함. invalid는 그림자도 `color.stroke.critical` (#F96466). 강제 색상 모드는 그림자가 지워지므로 outline `Highlight` 2px, offset 2px로 표시함. 드롭다운 결합형 트리거도 같음(2026-12-12 결정, 코드 `src/shared/components/textfield/textfield.css.ts`)
 - 비동기 상태(pending·loading): 해당 없음. 입력 필드는 요청을 일으키지 않음. 제출 중 표시는 버튼(COMPONENT-01)이 담당
 - underline에 disabled 행을 두지 않음: Figma 텍스트 필드 세트 전부와 최신 지원 폼 화면(8801:6062)에 비활성 입력이 없음(확인됨). frontend에도 없고 지원서에 사용처가 없음. 필요해지면 그때 정의함
 - selected 행을 두지 않음: 선택 상태는 드롭다운 옵션(COMPONENT-03)의 상태임. 값이 선택된 트리거는 completed 행을 씀
@@ -275,6 +275,7 @@ single-line·dropdown-trigger·paragraph 공통. label은 field 위 고정이라
 | 10px(명세 `spacing.2` 8px) | label·input 간격 | Figma 5946:10316, Figma 7578:14679 | 불필요(`docs/wbs/20-token.md` 실측 → 단계 표) |
 | 60px, 56px | field 높이(데스크톱, 모바일) | Figma 5152:8979, Figma 7578:14644 | 불필요 |
 | 1px | 아래쪽 보더 굵기 | Figma 5152:8979 | 불필요 |
+| `raw:1px` | underline 포커스 아래 그림자(`box-shadow: 0 1px 0 0`, 보더 1px과 합쳐 밑줄 2px). invalid는 `color.stroke.critical` | 2026-12-12 결정(BOAZ-website/frontend#268), 코드 `src/shared/components/textfield/textfield.css.ts` | 불필요(접근성 값이라 변수로 열지 않음) |
 | 24px | message 줄 높이 | Figma 2007:3426 | 불필요 |
 | 16px | 경고 아이콘 크기 | Figma 2007:3426 | 불필요 |
 | `raw:14px/400` | message·counter 글자(데스크톱·모바일). `typography.text-1`은 14/300. Figma counter는 14 ExtraLight(200) | 코드 `src/shared/components/textfield/text-counter.css.ts`, 코드 `src/widgets/apply/ui/personal-info-section.css.ts` | 필요 여부 별도 이슈 |
