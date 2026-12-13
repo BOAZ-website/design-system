@@ -126,7 +126,7 @@ PR 본문 "상세 내용"에 아래를 확인했다고 적습니다.
 
 `type: 내용 (#이슈번호)` 양식을 훅이 강제합니다. (예: `feat: color 토큰 추가 (#2)`)
 
-- 허용 type(소문자): `feat` `fix` `docs` `style` `refactor` `test` `chore`
+- 허용 type(소문자): `feat` `fix` `docs` `style` `refactor` `test` `chore` `ci` `build` `perf` `revert`
 - 끝에 `(#이슈번호)`가 없으면 커밋이 거부됩니다. `--no-verify`는 쓰지 않습니다.
 - 토큰 **값** 변경은 `feat`/`fix`입니다. `style`은 포맷·공백 변경에만 씁니다.
 
