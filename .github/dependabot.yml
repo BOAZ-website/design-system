@@ -15,6 +15,10 @@ updates:
       prefix: "[Chore] "
     labels: []
     groups:
+      # dist/ 출력을 바꾸는 빌드 도구는 따로 묶음. 머지 전에 npm run build로 dist/를 다시 만들어 커밋해야 함
+      build-toolchain:
+        patterns: ["style-dictionary", "vite", "@vitejs/*", "typescript", "react", "react-dom"]
+        update-types: [minor, patch]
       minor-and-patch:
         patterns: ["*"]
         update-types: [minor, patch]
