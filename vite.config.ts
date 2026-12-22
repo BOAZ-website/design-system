@@ -14,5 +14,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ['home/src/test/setup.ts'],
     css: { modules: { classNameStrategy: 'non-scoped' } },
+    // npm run test:coverage 에서만 측정한다. CI 가 lcov 를 Codecov 에 올린다.
+    coverage: { provider: 'v8', include: ['home/src/**'], reporter: ['text-summary', 'lcov'] },
   },
 });

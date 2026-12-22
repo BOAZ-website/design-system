@@ -51,6 +51,7 @@ npm ci
 npm run build                          # core/tokens/ + home/tokens/ + home/src/ → dist/home/ (토큰, 컴포넌트 JS, 타입, CSS)
 npm run typecheck                      # tsc --noEmit
 npm test                               # Vitest (한 번 실행)
+npm run test:coverage                  # Vitest + 커버리지 → coverage/ (커밋하지 않음. CI가 Codecov에 올림)
 npm run storybook                      # Storybook 개발 서버 (6006)
 npm run build-storybook                # Storybook 정적 빌드 → storybook-static/ (커밋하지 않음)
 ```
