@@ -103,4 +103,5 @@ jobs:
         uses: BOAZ-website/.github/.github/actions/coverage-comment@v1
         with:
           file: coverage/lcov.info
+          app-private-key: ${{ secrets.COVERAGE_BOT_PRIVATE_KEY }} # coverage-reportbot 앱으로 댓글을 남김
 
