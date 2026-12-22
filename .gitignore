@@ -1,4 +1,5 @@
 node_modules/
+coverage/
 
 # 로컬 티켓/작업 메모 (저장소 추적 제외)
 TICKET-*.md
