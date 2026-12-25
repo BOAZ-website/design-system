@@ -1,0 +1,12 @@
+# 시험용. 등록하지 않은 파일·브랜치·이벤트에서 봇 토큰이 거부되는지 확인함. 머지하지 않음
+name: docs-approve-deny-test
+on: { push: { branches: ["test/158-c"] } }
+permissions: { id-token: write }
+jobs:
+  deny:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: 토큰 요청(거부되어야 함)
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with: { client-id: Iv23li94cUx5z04FGfTD, repositories: design-system, permission-pull-requests: read }
