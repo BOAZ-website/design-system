@@ -131,7 +131,7 @@
 
 | 기능 ID | 기능 | 완료 확인 방법 |
 | --- | --- | --- |
-| REPO-09-01 | `dev` → `main` 머지, version 올림, 태그·Release(추가한 컴포넌트 목록) | `gh release view v0.2.<n>` |
+| REPO-09-01 | version을 올리는 PR을 `dev`에 머지, `dev` → `main` 릴리스 PR 머지, 태그·Release(추가한 컴포넌트 목록) | `gh release view v0.2.<n>` |
 
 ## REPO-08 WBS·작업 정의서 작성
 
