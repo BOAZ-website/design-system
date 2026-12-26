@@ -346,7 +346,7 @@
 
 | 기능 ID | 기능 | 완료 확인 방법 |
 | --- | --- | --- |
-| COMPONENT-20-01 | 한 줄 입력(`<input>`)과 여러 줄 입력(`<textarea>`), #81에서 추가하는 상자형 variant를 `home/components/text-field.md` 3절대로 구현 | variant별 story |
+| COMPONENT-20-01 | 한 줄 입력(`<input>`)과 여러 줄 입력(`<textarea>`)을 `home/components/text-field.md` 3절대로 구현. #81에서 추가한 상자형(box) variant는 구현하지 않고 이 이슈에서 명세에서 지움(결정 0017, 관리자 콘솔은 `home/` 컴포넌트를 쓰지 않음) | variant별 story(box 제외) |
 | COMPONENT-20-02 | 라벨 요소와 입력칸 연결, 라벨 축소 동작 | 테스트(라벨로 입력칸 찾기) |
 | COMPONENT-20-03 | 4절 States(hover, focus-visible, invalid, disabled). 오류 문구를 `aria-invalid`·`aria-describedby`로 연결 | 상태별 story, 테스트 |
 
