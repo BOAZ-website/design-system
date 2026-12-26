@@ -353,10 +353,13 @@
 | pagination | 0.2s ease | `frontend/src/shared/components/pagination/pagination.css.ts:67` |
 | fixed-tab | 0.2s ease | `frontend/src/shared/components/fixed-tab/fixed-tab.css.ts:23` |
 | progress-bar | 0.1s | `frontend/src/shared/components/progress-bar/progress-bar.css.ts:18` |
+| 커리큘럼 배너 넘김 | `transform 0.6s ease` | `frontend/src/widgets/curriculum/ui/banner-slider/banner-slider.css.ts:23` |
+| 커리큘럼 컨퍼런스 넘김 | `transform 0.6s ease` | `frontend/src/widgets/curriculum/ui/conference-section/conference-section.css.ts:40` |
+| 지원서 동의 전문 펼침 | `max-height 0.35s ease, padding 0.35s ease` | `frontend/src/widgets/apply/ui/agreement-step/agreement-step.css.ts:169` |
 
 - easing 종류: ease, ease-in-out, linear, cubic-bezier(0.4,0,0.2,1)
 - cubic-bezier는 radio 원 transform에만 사용
-- 대부분 0.2s. 예외는 0.1s(progress-bar), 0.3s(blogcard·테마), 300ms(accordion)
+- 대부분 0.2s. 예외는 0.1s(progress-bar), 0.3s(blogcard·테마), 300ms(accordion), 0.35s(지원서 동의 전문), 0.6s(커리큘럼 배너·컨퍼런스)
 
 ### 4.4 배경 장식
 
