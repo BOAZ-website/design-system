@@ -17,7 +17,7 @@
 | --- | --- | --- | --- |
 | 홈페이지 디자인 시스템 | `home/` | `frontend` | 정본. 토큰·명세·컴포넌트를 이 WBS의 TOKEN·COMPONENT·PATTERN·ADOPT-01·03·04로 만듦 |
 | 공통 글꼴 | `core/` | `frontend`, `frontend_admin` | 글꼴 스택, 굵기 300·400·600·700. 두 앱이 함께 쓰는 것은 이것뿐임 |
-| 관리자 디자인 시스템 | `admin/` | `frontend_admin` | 값·화면 조각은 확정 전까지 `frontend_admin`(`docs/05-design-system.md`, `theme.css`, `src/shared/ui/`)이 정함. 확정된 것부터 `admin/`으로 옮김(design-system#98 "앞으로 진행 순서" 3~7번). 지금은 비어 있음 |
+| 관리자 디자인 시스템 | `admin/` | `frontend_admin` | 값·화면 조각은 확정 전까지 `frontend_admin`(`docs/05-design-system.md`, `theme.css`, `src/shared/ui/`)이 정함. 확정된 명세·토큰부터 `admin/`으로 옮김(design-system#98 "앞으로 진행 순서" 3~7번). 컴포넌트 코드는 `frontend_admin`에 둠(결정 0039). 지금은 비어 있음 |
 
 - 이 결정은 결정 0010 33번("관리자도 `home/` 토큰을 쓰고 `admin/`은 채우지 않음")을 대체함
 - `core/`만 따로 받는 `./core/*` export가 아직 없음. 추가되기 전까지 관리자 콘솔은 글꼴 값(Pretendard, 굵기 4종)을 앱에 직접 적음(ADOPT-02)
@@ -116,7 +116,7 @@
 - `v0.1.0` 발행 후 ADOPT-05는 토큰 설치(ADOPT-02)를 선행으로 두게 됨(2026-10-21 정정, 0017로 대체: 관리자 콘솔은 `home/` 토큰을 설치하지 않음)
 - 관리자 콘솔은 2026년 12월 오픈이 목표이고 오픈일은 미정. 관리자 값·조각(ADOPT-05~07)은 frontend_admin이 오픈 일정에 맞춰 진행하며 이 WBS의 완료 조건이 아님(0017)
 - Phase 4는 FE 팀이 맡음(2026-10-23 결정). frontend(ADOPT-01·03·04)와 frontend_admin(ADOPT-02, 이관된 ADOPT-05~07) 모두 해당 앱 저장소에서 진행함
-- 관리자 값·조각의 진행 순서는 design-system#98 "앞으로 진행 순서"를 따름: 3 관리자 값 정리, 4 `src/shared/ui/<이름>/` 정리(frontend_admin), 5 확정된 조각의 명세부터 `admin/components/`로 이전(코드는 `frontend_admin`에 둠, 결정 0039), 6 `admin/tokens/`·`./admin` export, 7 Storybook을 `Home/*`·`Admin/*`로 나누고 `admin-preset.css` 정리
+- 관리자 값·조각의 진행 순서는 design-system#98 "앞으로 진행 순서"를 따름: 3 관리자 값 정리, 4 `src/shared/ui/<이름>/` 정리(frontend_admin), 5 확정된 조각의 명세부터 `admin/components/`로 이전(코드는 `frontend_admin`에 둠, 결정 0039), 6 `admin/tokens/`(`./admin` export 여부는 첫 토큰을 옮길 때 정함, 결정 0039), 7 `admin-preset.css` 정리(관리자 컴포넌트 코드가 없어 `Admin/*` 스토리는 만들지 않음, 결정 0039)
 - COMPONENT-19(button)을 먼저 끝내 구현 양식을 확정하고 나머지는 그 양식으로 씀(`docs/wbs/30-component.md` 구현 규칙)
 
 ### 인수인계(Phase 2 구현부터)
