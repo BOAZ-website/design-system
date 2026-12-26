@@ -75,4 +75,6 @@ vars.color.palette.purple[100]; // "var(--boaz-color-palette-purple-100)"
 
 ## License
 
-[Apache-2.0](./LICENSE)
+Copyright 2026 BOAZ contributors
+
+이 저장소의 코드는 [Apache-2.0](./LICENSE)으로 배포합니다. BOAZ 이름·로고·캐릭터·사진과 제3자 자산은 이 라이선스에 포함되지 않으며, 대상 경로는 [TRADEMARKS.md](./TRADEMARKS.md)에 있습니다.
