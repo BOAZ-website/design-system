@@ -69,7 +69,7 @@ CI `Tokens Build`는 커밋된 `dist/`가 빌드 결과와 다르면 실패합�
 ## 브랜치
 
 - `dev` → `main` 모델입니다. 기능 PR의 base는 `dev`입니다.
-- `dev`·`main`에 직접 push하지 않습니다. 서버가 막지 않으므로 사람이 지킵니다.
+- `dev`·`main`에 직접 push하지 않습니다. 룰셋이 직접 push를 막으며, PR을 머지하려면 승인 1명과 필수 검사 통과가 필요합니다.
 - 브랜치 이름은 `type/이슈번호-짧은-설명`입니다. type은 커밋 type과 같습니다. (예: `docs/52-component-button`)
 - base가 `main`이면 워크플로가 경고 코멘트를 남깁니다. (`hotfix/*`, `release/*`, `dev` → `main`은 예외)
 - 머지는 merge commit으로 합니다.
@@ -128,7 +128,7 @@ PR 본문 "상세 내용"에 아래를 확인했다고 적습니다.
 `type: 내용 (#이슈번호)` 양식을 훅이 강제합니다. (예: `feat: color 토큰 추가 (#2)`)
 
 - 허용 type(소문자): `feat` `fix` `docs` `style` `refactor` `test` `chore` `ci` `build` `perf` `revert`
-- 끝에 `(#이슈번호)`가 없으면 커밋이 거부됩니다. `--no-verify`는 쓰지 않습니다.
+- 끝에 `(#이슈번호)`가 없거나 AI 공동 작성자·생성 도구 표기가 있으면 커밋이 거부됩니다. `--no-verify`는 쓰지 않습니다.
 - 토큰 **값** 변경은 `feat`/`fix`입니다. `style`은 포맷·공백 변경에만 씁니다.
 
 ## 언어
