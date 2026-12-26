@@ -14,7 +14,7 @@ home/src/ (React 컴포넌트)                                          ├─�
                                                                     └── index.js, styles.css  컴포넌트
 ```
 
-저장소는 공통 `core/`(글꼴)와 홈페이지 폴더 `home/`, 관리자 폴더 `admin/`으로 나뉩니다. 두 앱이 함께 쓰는 것은 `core/` 글꼴뿐이고, 관리자 콘솔은 `home/` 토큰을 쓰지 않습니다. 관리자 값·화면 조각은 확정 전까지 `frontend_admin`이 정하고 확정된 것부터 `admin/`으로 옮깁니다([`admin/README.md`](./admin/README.md), engineering-playbook 결정 0017).
+저장소는 공통 `core/`(글꼴)와 홈페이지 폴더 `home/`, 관리자 폴더 `admin/`으로 나뉩니다. 두 앱이 함께 쓰는 것은 `core/` 글꼴뿐이고, 관리자 콘솔은 `home/` 토큰을 쓰지 않습니다. 관리자 값·화면 조각은 확정 전까지 `frontend_admin`이 정하고, 확정된 명세·토큰부터 `admin/`으로 옮깁니다. 관리자 컴포넌트 코드는 `frontend_admin`에 둡니다([`admin/README.md`](./admin/README.md), engineering-playbook 결정 0017·0039).
 
 ```text
 core/tokens/font.json     공통 글꼴 (글꼴 스택, 굵기)

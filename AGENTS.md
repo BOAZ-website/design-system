@@ -75,7 +75,7 @@
 ## 원칙
 
 - 이 저장소는 **홈페이지 기준(토큰·명세)과 React 컴포넌트, 두 앱이 함께 쓰는 글꼴(`core/`)**을 만듭니다. 소비 앱(`frontend`, `frontend_admin`) 코드는 여기서 고치지 않고, 각 앱 저장소에 이슈를 따로 냅니다.
-- 원천은 `core/tokens/`(공통 글꼴), `home/tokens/`, `home/components/`와 `home/patterns/`(명세), `home/src/`(컴포넌트 코드)입니다. 두 앱이 함께 쓰는 것은 `core/` 글꼴뿐입니다(engineering-playbook 결정 0017). 관리자 값·화면 조각은 확정 전까지 `frontend_admin`(`docs/05-design-system.md`, `theme.css`, `src/shared/ui/`)이 정하고, 확정된 것부터 `admin/`으로 옮깁니다([`admin/README.md`](./admin/README.md)). `dist/`는 생성물이므로 직접 고치지 않습니다.
+- 원천은 `core/tokens/`(공통 글꼴), `home/tokens/`, `home/components/`와 `home/patterns/`(명세), `home/src/`(컴포넌트 코드)입니다. 두 앱이 함께 쓰는 것은 `core/` 글꼴뿐입니다(engineering-playbook 결정 0017). 관리자 값·화면 조각은 확정 전까지 `frontend_admin`(`docs/05-design-system.md`, `theme.css`, `src/shared/ui/`)이 정하고, 확정된 명세·토큰부터 `admin/`으로 옮깁니다. 관리자 컴포넌트 코드는 `frontend_admin`에 두고 이 저장소로 옮기지 않습니다(결정 0039, [`admin/README.md`](./admin/README.md)). `dist/`는 생성물이므로 직접 고치지 않습니다.
 - 공개 저장소입니다. 개인 정보(지원자 이름·이메일 등)·시크릿을 문서나 이미지에 넣지 않습니다. 외부 자료는 출처와 라이선스를 적습니다.
 
 ## 토큰 작업 절차
