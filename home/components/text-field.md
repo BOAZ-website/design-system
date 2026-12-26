@@ -54,7 +54,7 @@ last_updated: 2026-12-26
 | root | ○ | 필드 묶음. field·message·counter를 세로로 쌓음. 간격 single-line 12px, paragraph 8px(코드) | `spacing.3` (12px), `spacing.2` (8px) |
 | field | ○ | 입력 영역. 높이 고정(3절)<br>underline: 바탕 없음, 아래쪽 보더 1px<br>box: 바탕 `color.bg.canvas`, 네 변 보더 1px, 모서리 `radius.sm`, 좌우 padding `spacing.4` | `color.stroke.neutral` (#999999), box 바탕 `color.bg.canvas` (#000000), box 모서리 `radius.sm` (12px), 상태별 색은 4절 |
 | label | ○ | `<label>` 요소. placeholder 속성으로 대신하지 않음<br>underline: 빈 필드에서는 입력 자리에 보이고 focus·값 입력 후 위로 축소됨<br>box: field 바깥 위에 고정. field와 간격 `spacing.2` (8px). 축소 없음 | underline `typography.body-4` → `typography.text-1`, 모바일 `typography.body-4` → `typography.text-1-mobile`<br>box `typography.text-1`, 모바일 `typography.text-1-mobile`, `color.fg.default` (#FFFFFF) |
-| input | ○ | 한 줄은 `<input>`, 문단형은 `<textarea>`, 드롭다운 결합형은 트리거 요소(COMPONENT-03)<br>underline: label 아래 8px. 글자색 `color.palette.gray.100` (#E6E6E6)<br>box: field 안 세로 가운데. 글자색 `color.fg.default` (#FFFFFF). 관리자 콘솔이 시맨틱 색 덮어쓰기로 바꿀 수 있게 팔레트가 아니라 시맨틱을 씀. 예시 값 placeholder 글자색 `color.fg.muted` (#999999) | `typography.body-4`(모바일 같음, 행간 `raw:1.0`) |
+| input | ○ | 한 줄은 `<input>`, 문단형은 `<textarea>`, 드롭다운 결합형은 트리거 요소(COMPONENT-03)<br>underline: label 아래 8px. 글자색 `color.palette.gray.100` (#E6E6E6)<br>box: field 안 세로 가운데. 글자색 `color.fg.default` (#FFFFFF). 시맨틱을 씀(관리자 콘솔 덮어쓰기를 위한 선택이었으나 덮어쓰기는 적용하지 않는 이전 계획). 예시 값 placeholder 글자색 `color.fg.muted` (#999999) | `typography.body-4`(모바일 같음, 행간 `raw:1.0`) |
 | chevron | × | box + dropdown-trigger 전용 펼침 화살표 16px. field 오른쪽 끝에서 `spacing.4` 안쪽. underline 드롭다운 결합형에는 없음(3절) | `color.fg.muted` (#999999) |
 | message | × | 오류 문구 줄. 경고 아이콘 16px + 문구, 간격 `raw:5px`, 줄 높이 24px | `color.fg.critical` (#F96466), `raw:14px/400` |
 | counter | × | 문단형 전용 글자 수 "현재/최대". 오른쪽 정렬, message와 같은 줄 | `raw:14px/400`, 색은 4절 |
@@ -144,11 +144,11 @@ single-line·dropdown-trigger·paragraph 공통. label은 field 위 고정이라
 - underline과 다른 점(2026-10-30 결정)
   - hover 없음: 네 변 보더가 이미 입력 영역을 보여 주고, 관리자 콘솔 기존 입력도 대부분 hover 표시가 없음
   - completed 표시 없음: 값이 있어도 보더·label 색을 바꾸지 않음. 값 글자가 보이므로 별도 표시가 필요 없음
-  - invalid 바탕 없음: 관리자 콘솔이 바탕 색을 시맨틱 덮어쓰기로 바꿀 수 있게 팔레트(`color.palette.red.900`)를 쓰지 않음. 보더 + message + `aria-invalid`로 표시함
+  - invalid 바탕 없음: 팔레트(`color.palette.red.900`)를 쓰지 않음(관리자 콘솔 덮어쓰기를 위한 선택이었으나 덮어쓰기는 적용하지 않는 이전 계획). 보더 + message + `aria-invalid`로 표시함
   - invalid label 색 유지: label은 항목 이름이라 빨강으로 바꾸지 않음. 오류는 보더와 message로 전달함
-- 포커스 표시(box): field에 outline 2px, offset 2px(`home/patterns/accessibility.md` 2.1 규칙). 보더 색은 바꾸지 않음. underline의 아래 보더 예외(보더 색 차이 1.47)를 box에 쓰지 않음. 관리자 콘솔은 `color.stroke.focus` 덮어쓰기로 링 색만 바꿈(9절)
+- 포커스 표시(box): field에 outline 2px, offset 2px(`home/patterns/accessibility.md` 2.1 규칙). 보더 색은 바꾸지 않음. underline의 아래 보더 예외(보더 색 차이 1.47)를 box에 쓰지 않음. 관리자 콘솔이 `color.stroke.focus` 덮어쓰기로 링 색만 바꾼다는 내용(9절)은 적용하지 않는 이전 계획
 - 포커스 트리거(box): field 기준 `:focus-within`. 텍스트 입력은 포인터 클릭에도 키보드 입력이 필요하므로 underline과 같이 `:focus-visible`과 구분하지 않음. dropdown-trigger box는 트리거의 `:focus-visible`
-- disabled 행은 box에만 둠. 관리자 콘솔은 읽기 전용 표시 등에 비활성 입력이 필요함(기존 `disabled:opacity-40` 1곳, 2026-10-30 실측). 네이티브 `disabled` 속성을 씀. 보더를 `color.stroke.weak`로 낮추고 글자를 `color.fg.disabled`로 바꿈
+- disabled 행은 box에만 둠. 근거는 관리자 콘솔 실측이며 box와 함께 #86에서 지움(기존 `disabled:opacity-40` 1곳, 2026-10-30 실측). 네이티브 `disabled` 속성을 씀. 보더를 `color.stroke.weak`로 낮추고 글자를 `color.fg.disabled`로 바꿈
 ### 공통 규칙(underline 기준. box 차이는 위 절)
 
 - invalid 진입 조건
@@ -261,7 +261,7 @@ single-line·dropdown-trigger·paragraph 공통. label은 field 위 고정이라
 | frontend | `src/shared/components/textfield-with-counter/textfield-with-counter.tsx`, `src/shared/components/textfield/text-counter.tsx`, `src/shared/components/textfield/text-counter.css.ts` | paragraph·counter 대응. 사용처: `src/widgets/apply/ui/question-section/question-section.tsx` |
 | frontend | `src/shared/components/dropdown/dropdownField.tsx` | dropdown-trigger 대응. 값·목록은 COMPONENT-03 |
 | frontend 차이 | 위와 같음 | ADOPT-03-10에서 고침. 명세와 다른 점(라이브 값을 명세로 채택한 completed 색·글자·행간·간격·counter 형식·모바일 글자 항목은 2026-10-22 라이브 기준으로 정정하며 삭제)<br>- 한 줄 입력도 `<textarea>` + Enter 차단(`preventEnter`)<br>- 라벨 요소 없음, placeholder 속성만 사용(라벨 축소 동작 없음)<br>- hover 없음(명세는 Figma hover)<br>- invalid 바탕: `color-mix(red_100 10%, transparent)`. 검정 위에서 #190A0A와 같으나 토큰 아님<br>- 문단 상하 패딩 없음(명세 Figma `raw:10px`)<br>- counter `:focus` 지정은 span이라 동작하지 않음(명세 focus counter `color.fg.brand`)<br>- `aria-invalid`·`aria-describedby` 없음. 오류 문구는 화면 파일의 `FieldError`가 그림<br>- 전환 없음(명세는 Figma 0.15s) |
-| frontend_admin | 해당 없음 | 관리자 콘솔은 `home/` 컴포넌트를 쓰지 않음. 관리자용 값·컴포넌트는 frontend_admin에서 정하고 확정되면 design-system `admin/`으로 옮김(playbook 결정 0017). box 모양과 아래 `theme.css` 행은 #86에서 지움 |
+| frontend_admin | 해당 없음 | 관리자 콘솔은 `home/` 컴포넌트를 쓰지 않음. 관리자용 값·화면 조각은 frontend_admin에서 정하고, 확정된 명세·토큰부터 design-system `admin/`으로 옮김. 컴포넌트 코드는 옮기지 않음(playbook 결정 0017·0039). box 모양과 아래 `theme.css` 행은 #86에서 지움 |
 | frontend_admin `theme.css` 덮어쓰기 | `src/app/styles/theme.css` `:root` | 적용하지 않는 이전 계획(결정 0017로 대체, #86에서 지움). 지난 기록으로 남기고 #86에서 box와 함께 지움. 색(ADOPT-05-01·02·03 값)<br>- `--boaz-color-bg-canvas`: `var(--boaz-color-palette-gray-0)` (#FFFFFF)<br>- `--boaz-color-fg-default`: `var(--boaz-color-palette-gray-900)` (#1A1A1A)<br>- `--boaz-color-fg-muted`: `var(--boaz-color-palette-gray-600)` (#666666)<br>- `--boaz-color-stroke-neutral`: `var(--boaz-color-palette-gray-600)` (#666666, 입력칸 테두리)<br>- `--boaz-color-stroke-focus`: `var(--boaz-color-palette-purple-200)` (#6250C7)<br>- `--boaz-color-stroke-critical`·`--boaz-color-fg-critical`: `--destructive` 값 #C92A2D(Figma 밖 값)<br>- `--boaz-color-stroke-weak`: `var(--boaz-color-palette-gray-100)` (#E6E6E6), `--boaz-color-fg-disabled`: `var(--boaz-color-palette-gray-300)` (#B3B3B3)<br>크기(ADOPT-07 크기 단계)<br>- `--boaz-text-field-height`: 36px, 모달 폼은 그 자리 클래스로 40px<br>- `--boaz-text-field-padding-x`: 12px(`px-3`)<br>- `--boaz-text-field-font-size`: 14px, `--boaz-text-field-label-font-size`: 14px(ADOPT-06-07 관리자 기본 글자)<br>- `--boaz-text-field-label-gap`: 4px(`mb-1`)<br>- `--boaz-text-field-radius`: ADOPT-05-05에서 정한 입력 모서리 값<br>- 변수 목록은 COMPONENT-20 story 문서에 적음. 위 이름은 COMPONENT-20 구현에서 확정함 |
 | FE 이름 ↔ 명세 이름 | 위 파일 | `TextField` ↔ single-line. `TextFieldWithCounter` ↔ paragraph. `TextCounter` ↔ counter 슬롯. `DropdownField` ↔ dropdown-trigger. `isError` ↔ invalid. `isCompleted` ↔ completed. size는 코드에 없음(부모 레이아웃의 `width: 100%`·`flex: 1`로 정함) |
 
