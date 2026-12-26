@@ -118,7 +118,7 @@ last_updated: 2026-10-22    # YYYY-MM-DD. 명세를 고치는 PR이 갱신
 | --- | --- | --- |
 | 패키지 | `home/src/components/{id}/` | Storybook story 제목, 배포 여부(배포 전/배포됨, 버전), 아직 구현하지 않은 variant·size. 구현 전이면 `없음` |
 | frontend | `src/...`(저장소 `BOAZ-website/frontend` 기준. 줄 번호 금지) | 없으면 `없음` |
-| frontend_admin | | 관리자 콘솔은 `home/` 컴포넌트를 쓰지 않음. 관리자용 값·컴포넌트는 frontend_admin에서 정하고 확정되면 design-system `admin/`으로 옮김(playbook 결정 0017). 이 행에는 `없음`만 적음 |
+| frontend_admin | | 관리자 콘솔은 `home/` 컴포넌트를 쓰지 않음. 관리자용 값·컴포넌트는 frontend_admin에서 정하고 확정되면 design-system `admin/`으로 옮김(playbook 결정 0017). 이 행의 위치 칸에는 `해당 없음`만 적음 |
 | FE 이름 ↔ 명세 이름 | | variant·size가 FE 합의 이름과 다를 때만 |
 
 ## 10. 비토큰 값

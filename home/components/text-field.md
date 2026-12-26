@@ -73,7 +73,7 @@ last_updated: 2026-12-26
 - 드롭다운 결합형 필드에 펼침 표시 아이콘(화살표) 없음. Figma 드롭다운 세트 9개(5395:3803·5395:3848·5393:950·5395:647·7604:13526·7885:15299·7885:15332·7885:15367 등)와 최신 지원 폼 화면 4곳(8801:6109·8801:6110·8801:6115·8801:6116) 모두 아이콘 없음. 열림은 `aria-expanded`와 목록 표시로 전달함(COMPONENT-03). 라이브 코드(`src/shared/components/dropdown/dropdown.tsx`)에도 없음(2026-10-22 값 규칙)
 - 폼 항목 추가 필드(Figma 5188:454, 2009:4216)는 COMPONENT-16에서 정의함
 - box의 드롭다운 결합형에는 chevron 16px를 둠(2026-10-30 결정). 네 변 보더 상자는 한 줄 입력과 모양이 같아 아이콘 없이는 목록 선택임을 알 수 없음. 관리자 콘솔 기존 셀렉트(네이티브 `<select>` 31곳, `src/shared/ui/SelectDropdown.tsx`)도 화살표가 있음. underline은 위 규칙대로 아이콘 없음
-- box는 Figma(홈페이지 전용)에 없음. 값은 기존 시맨틱 토큰으로 정한 홈페이지 기본값이고 관리자 값은 관리자 `theme.css`에서 덮어씀(9절). 관리자 값(ADOPT-05)은 토큰·명세 값에 넣지 않음(2026-10-30 결정)
+- box는 Figma(홈페이지 전용)에 없음. 값은 기존 시맨틱 토큰으로 정한 홈페이지 기본값이고 관리자 값을 관리자 `theme.css`에서 덮어쓴다는 내용(9절)은 적용하지 않는 이전 계획(결정 0017로 대체, #86에서 지움). 관리자 값(ADOPT-05)은 토큰·명세 값에 넣지 않음(2026-10-30 결정)
 
 ### Sizes
 
@@ -104,7 +104,7 @@ last_updated: 2026-12-26
   - 모서리 `radius.sm`: 토큰 설명이 "사각 버튼·입력" 용도임
   - 모바일 높이는 dropdown-trigger도 56(underline 드롭다운 결합형의 60 예외는 Figma 값이라 box에 옮기지 않음)
   - 글자는 underline과 같음. label은 underline 축소 label과 같은 `typography.text-1`
-  - 높이·padding·글자 크기·행간·모서리·label 간격은 컴포넌트 CSS 변수(`docs/wbs/30-component.md` 구현 규칙 "크기")로 읽고 표의 값을 fallback으로 둠. 관리자 크기는 관리자 `theme.css`에서 덮어씀(9절). 표의 값은 홈페이지 기본값이며 관리자 실측값이 아님
+  - 높이·padding·글자 크기·행간·모서리·label 간격은 컴포넌트 CSS 변수(`docs/wbs/30-component.md` 구현 규칙 "크기")로 읽고 표의 값을 fallback으로 둠. 관리자 크기를 관리자 `theme.css`에서 덮어쓴다는 내용(9절)은 적용하지 않는 이전 계획(결정 0017로 대체, #86에서 지움). 표의 값은 홈페이지 기본값이며 관리자 실측값이 아님
 - 모바일 dropdown-trigger만 높이 60(single-line 모바일은 56). 글자는 빈 값·값 모두 `typography.body-4` (18/400)(코드 `src/shared/components/dropdown/dropdown.css.ts`), 값 있음 축소 label `typography.text-1-mobile` (12/300)(Figma 7885:15299). Figma 모바일 15/400은 기록용(2026-10-22 라이브 기준으로 정정)
 
 ## 4. States
@@ -235,7 +235,7 @@ single-line·dropdown-trigger·paragraph 공통. label은 field 위 고정이라
 | 키보드 | Tab 이동, 문단형 Enter 줄바꿈. 드롭다운 결합형 키보드는 COMPONENT-03 | Figma 없음(추정) |
 | aria | invalid일 때 `aria-invalid="true"`. message·counter의 id를 `aria-describedby`로 연결. 필수는 `required`(또는 `aria-required="true"`). message 영역은 `aria-live="polite"`로 두어 나타날 때 읽힘. counter는 실시간 낭독하지 않음(초과 시 message로 알림). 경고 아이콘은 `aria-hidden="true"`. box도 같음. box chevron은 `aria-hidden="true"` | Figma 없음(추정) |
 | 대비 | 기준: 글자 4.5:1, UI 요소 3:1<br>빈 값 label·보더 #999999 / #000000: 7.37<br>hover·값 있음 label #FFFFFF / #000000: 21.00<br>입력 글자 #E6E6E6 / #000000: 16.83, invalid 바탕 #190A0A 위 15.45<br>focus·completed 보더, focus label·counter #7A64F9 / #000000: 5.02(14px 포함 통과)<br>invalid label·message·보더 #F96466 / #190A0A: 6.47, 보더 / #000000: 7.04<br>focus 보더 대 빈 값 보더 색 차이 1.47:1로 작음. 라벨 위치·크기 변화가 함께 일어나 포커스가 구분됨<br>box(검정 캔버스 위, 2026-10-30 계산): 보더 `color.stroke.neutral` #999999 / #000000 7.37(UI 3:1 통과), label·input `color.fg.default` #FFFFFF / #000000 21.00, placeholder·chevron `color.fg.muted` #999999 / #000000 7.37, 포커스 링 `color.stroke.focus` #68CBEC / #000000 11.34, invalid 보더·message `color.fg.critical` #F96466 / #000000 7.04. disabled(#333333 보더 1.66, #999999 글자)는 비활성 예외<br>box 관리자 덮어쓰기 값(흰 바탕 위, 9절): 보더 #666666 5.74, 글자 #1A1A1A 17.40, placeholder #666666 5.74, 포커스 링 #6250C7 6.01, invalid #C92A2D 5.45 | `docs/wbs/20-token.md` 대비표, 계산값 |
-| 터치 영역 | 최소 24×24: 통과(높이 56~60, 폭 108 이상)<br>모바일 권장 44×44: 통과<br>box를 관리자 크기(9절, 36·40)로 덮어써도 24 이상 | WCAG 2.2 2.5.8 |
+| 터치 영역 | 최소 24×24: 통과(높이 56~60, 폭 108 이상)<br>모바일 권장 44×44: 통과<br>box를 관리자 크기(9절, 36·40)로 덮어써도 24 이상(덮어쓰기는 적용하지 않는 이전 계획(결정 0017로 대체, #86에서 지움)) | WCAG 2.2 2.5.8 |
 | 포커스 링 | outline 대신 아래쪽 보더 `color.stroke.brand` (#7A64F9) 1px + 아래 그림자 1px(합계 2px) + label 이동. 2px(2026-12-12 결정. 2026-10-23의 1px 유지를 바꿈. completed·invalid에서도 굵기로 포커스를 구분함. `home/patterns/accessibility.md` 2.1). 강제 색상 모드는 outline `Highlight` 2px. 드롭다운 결합형도 같음. 흰 표면 위 필드는 없음<br>box: field에 outline `color.stroke.focus` (#68CBEC) 2px, offset 2px. 굵기·간격은 고정이고 관리자 콘솔은 색만 덮어씀(2026-10-30 결정) | Figma 5239:3993, `home/patterns/accessibility.md` 2.1 |
 | 비활성 표시 | underline: 해당 없음(4절, disabled 행 없음)<br>box: 네이티브 `disabled`. 보더·글자 색 변화와 함께 커서 `not-allowed`(색만으로 구분하지 않음) | Figma 없음(추정) |
 
@@ -250,8 +250,8 @@ single-line·dropdown-trigger·paragraph 공통. label은 field 위 고정이라
 | 글자 수 초과 시 입력은 허용하고 초과 상태·제출 차단으로 알림 | `maxlength`로 입력을 잘라 사용자가 초과 사실을 모름 |
 | 드롭다운 결합형의 목록·옵션은 COMPONENT-03을 따름 | 이 명세의 값으로 펼친 목록을 만듦 |
 | box는 label을 field 위에 고정하고 outline 포커스 링을 그림 | box에 라벨 축소 동작이나 아래 보더 포커스 표시를 섞음 |
-| 관리자 색·크기는 `theme.css`에서 시맨틱 색 변수·`--boaz-text-field-*` 변수를 덮어써 바꿈 | 관리자 값을 토큰에 추가하거나 box용 size 값을 새로 만듦 |
-| box invalid는 보더 색 + message + `aria-invalid`로 표시 | 팔레트 색으로 바탕을 칠해 관리자 덮어쓰기를 막음 |
+| (적용하지 않는 이전 계획, #86에서 지움) 관리자 색·크기는 `theme.css`에서 시맨틱 색 변수·`--boaz-text-field-*` 변수를 덮어써 바꿈 | 관리자 값을 토큰에 추가하거나 box용 size 값을 새로 만듦 |
+| box invalid는 보더 색 + message + `aria-invalid`로 표시 | 팔레트 색으로 바탕을 칠해 관리자 덮어쓰기를 막음(관리자 덮어쓰기는 적용하지 않는 이전 계획) |
 
 ## 9. 코드 대응
 
@@ -261,8 +261,8 @@ single-line·dropdown-trigger·paragraph 공통. label은 field 위 고정이라
 | frontend | `src/shared/components/textfield-with-counter/textfield-with-counter.tsx`, `src/shared/components/textfield/text-counter.tsx`, `src/shared/components/textfield/text-counter.css.ts` | paragraph·counter 대응. 사용처: `src/widgets/apply/ui/question-section/question-section.tsx` |
 | frontend | `src/shared/components/dropdown/dropdownField.tsx` | dropdown-trigger 대응. 값·목록은 COMPONENT-03 |
 | frontend 차이 | 위와 같음 | ADOPT-03-10에서 고침. 명세와 다른 점(라이브 값을 명세로 채택한 completed 색·글자·행간·간격·counter 형식·모바일 글자 항목은 2026-10-22 라이브 기준으로 정정하며 삭제)<br>- 한 줄 입력도 `<textarea>` + Enter 차단(`preventEnter`)<br>- 라벨 요소 없음, placeholder 속성만 사용(라벨 축소 동작 없음)<br>- hover 없음(명세는 Figma hover)<br>- invalid 바탕: `color-mix(red_100 10%, transparent)`. 검정 위에서 #190A0A와 같으나 토큰 아님<br>- 문단 상하 패딩 없음(명세 Figma `raw:10px`)<br>- counter `:focus` 지정은 span이라 동작하지 않음(명세 focus counter `color.fg.brand`)<br>- `aria-invalid`·`aria-describedby` 없음. 오류 문구는 화면 파일의 `FieldError`가 그림<br>- 전환 없음(명세는 Figma 0.15s) |
-| frontend_admin | 없음 | 관리자 콘솔은 `home/` 컴포넌트를 쓰지 않음. 관리자용 값·컴포넌트는 frontend_admin에서 정하고 확정되면 design-system `admin/`으로 옮김(playbook 결정 0017). box 모양과 아래 `theme.css` 행은 #86에서 지움 |
-| frontend_admin `theme.css` 덮어쓰기 | `src/app/styles/theme.css` `:root` | #86에서 box와 함께 지움. 색(ADOPT-05-01·02·03 값)<br>- `--boaz-color-bg-canvas`: `var(--boaz-color-palette-gray-0)` (#FFFFFF)<br>- `--boaz-color-fg-default`: `var(--boaz-color-palette-gray-900)` (#1A1A1A)<br>- `--boaz-color-fg-muted`: `var(--boaz-color-palette-gray-600)` (#666666)<br>- `--boaz-color-stroke-neutral`: `var(--boaz-color-palette-gray-600)` (#666666, 입력칸 테두리)<br>- `--boaz-color-stroke-focus`: `var(--boaz-color-palette-purple-200)` (#6250C7)<br>- `--boaz-color-stroke-critical`·`--boaz-color-fg-critical`: `--destructive` 값 #C92A2D(Figma 밖 값)<br>- `--boaz-color-stroke-weak`: `var(--boaz-color-palette-gray-100)` (#E6E6E6), `--boaz-color-fg-disabled`: `var(--boaz-color-palette-gray-300)` (#B3B3B3)<br>크기(ADOPT-07 크기 단계)<br>- `--boaz-text-field-height`: 36px, 모달 폼은 그 자리 클래스로 40px<br>- `--boaz-text-field-padding-x`: 12px(`px-3`)<br>- `--boaz-text-field-font-size`: 14px, `--boaz-text-field-label-font-size`: 14px(ADOPT-06-07 관리자 기본 글자)<br>- `--boaz-text-field-label-gap`: 4px(`mb-1`)<br>- `--boaz-text-field-radius`: ADOPT-05-05에서 정한 입력 모서리 값<br>- 변수 목록은 COMPONENT-20 story 문서에 적음. 위 이름은 COMPONENT-20 구현에서 확정함 |
+| frontend_admin | 해당 없음 | 관리자 콘솔은 `home/` 컴포넌트를 쓰지 않음. 관리자용 값·컴포넌트는 frontend_admin에서 정하고 확정되면 design-system `admin/`으로 옮김(playbook 결정 0017). box 모양과 아래 `theme.css` 행은 #86에서 지움 |
+| frontend_admin `theme.css` 덮어쓰기 | `src/app/styles/theme.css` `:root` | 적용하지 않는 이전 계획(결정 0017로 대체, #86에서 지움). 지난 기록으로 남기고 #86에서 box와 함께 지움. 색(ADOPT-05-01·02·03 값)<br>- `--boaz-color-bg-canvas`: `var(--boaz-color-palette-gray-0)` (#FFFFFF)<br>- `--boaz-color-fg-default`: `var(--boaz-color-palette-gray-900)` (#1A1A1A)<br>- `--boaz-color-fg-muted`: `var(--boaz-color-palette-gray-600)` (#666666)<br>- `--boaz-color-stroke-neutral`: `var(--boaz-color-palette-gray-600)` (#666666, 입력칸 테두리)<br>- `--boaz-color-stroke-focus`: `var(--boaz-color-palette-purple-200)` (#6250C7)<br>- `--boaz-color-stroke-critical`·`--boaz-color-fg-critical`: `--destructive` 값 #C92A2D(Figma 밖 값)<br>- `--boaz-color-stroke-weak`: `var(--boaz-color-palette-gray-100)` (#E6E6E6), `--boaz-color-fg-disabled`: `var(--boaz-color-palette-gray-300)` (#B3B3B3)<br>크기(ADOPT-07 크기 단계)<br>- `--boaz-text-field-height`: 36px, 모달 폼은 그 자리 클래스로 40px<br>- `--boaz-text-field-padding-x`: 12px(`px-3`)<br>- `--boaz-text-field-font-size`: 14px, `--boaz-text-field-label-font-size`: 14px(ADOPT-06-07 관리자 기본 글자)<br>- `--boaz-text-field-label-gap`: 4px(`mb-1`)<br>- `--boaz-text-field-radius`: ADOPT-05-05에서 정한 입력 모서리 값<br>- 변수 목록은 COMPONENT-20 story 문서에 적음. 위 이름은 COMPONENT-20 구현에서 확정함 |
 | FE 이름 ↔ 명세 이름 | 위 파일 | `TextField` ↔ single-line. `TextFieldWithCounter` ↔ paragraph. `TextCounter` ↔ counter 슬롯. `DropdownField` ↔ dropdown-trigger. `isError` ↔ invalid. `isCompleted` ↔ completed. size는 코드에 없음(부모 레이아웃의 `width: 100%`·`flex: 1`로 정함) |
 
 ## 10. 비토큰 값
@@ -291,4 +291,4 @@ single-line·dropdown-trigger·paragraph 공통. label은 field 위 고정이라
 ## 11. 미확인
 
 - box는 Figma에 없어 3·4절 값이 모두 추정임(`Figma 없음(추정)`). 디자인팀이 상자형 입력을 그리면 대조함
-- 관리자 크기 덮어쓰기 값(9절)의 최종 높이 단계·모서리는 ADOPT-05-05·ADOPT-06에서 확정함
+- 관리자 크기 덮어쓰기 값(9절)은 적용하지 않는 이전 계획(결정 0017로 대체, #86에서 지움)이라 확정하지 않음. 관리자 크기는 frontend_admin에서 정함
