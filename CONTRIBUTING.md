@@ -71,7 +71,7 @@ CI `Tokens Build`는 커밋된 `dist/`가 빌드 결과와 다르면 실패합�
 - `dev` → `main` 모델입니다. 기능 PR의 base는 `dev`입니다.
 - `dev`·`main`에 직접 push하지 않습니다. 룰셋이 직접 push를 막으며, PR을 머지하려면 승인 1명과 필수 검사 통과가 필요합니다.
 - 브랜치 이름은 `type/이슈번호-짧은-설명`입니다. type은 커밋 type과 같습니다. (예: `docs/52-component-button`)
-- base가 `main`이면 워크플로가 경고 코멘트를 남깁니다. (`hotfix/*`, `release/*`, `dev` → `main`은 예외)
+- base가 `main`인 PR은 `dev`(릴리스)와 `hotfix/*` 브랜치에서만 보낼 수 있습니다. 다른 브랜치에서 보내면 필수 검사 `repo-rule-keeper (main)`가 실패합니다.
 - 머지는 merge commit으로 합니다.
 
 ## 이슈 / PR

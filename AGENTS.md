@@ -144,7 +144,11 @@
 
 ## 릴리스
 
-- `dev` → `main` 머지 후 `package.json`의 `version`을 올리고 `vX.Y.Z` 태그를 겁니다. 소비 앱은 이 태그로 설치합니다. 릴리스는 릴리스를 맡은 Product Engineer가 하고 태그는 PM 승인을 받고 겁니다.
+- 릴리스 절차의 기준은 engineering-playbook `contracts/design-system-versioning.md` "릴리스 절차"입니다. 아래 순서와 다르면 playbook을 따릅니다.
+  1. `package.json`의 `version`을 올리는 PR을 `dev`에 먼저 머지합니다.
+  2. `dev` → `main` 릴리스 PR(`[Release] 내용`)을 머지합니다.
+  3. PM 승인을 받고 `main`에 `vX.Y.Z` 태그를 겁니다. 태그는 `version`과 같아야 합니다.
+- 릴리스는 릴리스를 맡은 Product Engineer가 합니다. 소비 앱은 이 태그로 설치합니다.
 - `v*` 태그는 한 번 걸면 삭제·이동할 수 없습니다(태그 보호 규칙). 태그 push 때 `Release Check`가 빌드·`dist/` 일치·version 일치를 검사하며, 실패하면 고친 뒤 patch 버전을 올려 새 태그를 겁니다.
 
 ## 이슈 / Milestone
