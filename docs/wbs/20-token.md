@@ -9,7 +9,7 @@
 - Figma에 없거나 Figma 안에서 서로 다른 값(radius, spacing, focus, 모바일 타이포)은 기능 행에 근거를 적고 정한 값을 씀
 
 **범위:** `tokens/**/*.json`, `build/build.mjs`, `dist/` 4종(`tokens.css`, `tokens.js`, `tokens.d.ts`, `tailwind-theme.css`)
-**범위 밖:** z-index·breakpoint·glass(Figma에 대응 개념 없음, 앱 로컬 유지), 라이트 모드 시맨틱(Figma에 관리자 콘솔 디자인이 없음. 관리자 콘솔은 팔레트 토큰을 CSS 변수로 참조하고(2026-10-21 정정, 이전에는 값을 복사하기로 했었음), Figma에 없는 값 7개는 `frontend_admin`의 `theme.css`에 임시로 둠. ADOPT-05), elevation·motion(근거 없음, 필요할 때 추가)
+**범위 밖:** z-index·breakpoint·glass(Figma에 대응 개념 없음, 앱 로컬 유지), 라이트 모드 시맨틱(Figma가 검정 바탕 홈페이지 전용이라 라이트 모드 디자인이 없음. 관리자 콘솔 색은 `frontend_admin`이 정함. 2026-10-21 정정의 "관리자 콘솔이 팔레트 토큰을 참조"는 0017로 대체), elevation·motion(근거 없음, 필요할 때 추가)
 
 ### Figma 원본 값
 
@@ -74,7 +74,7 @@
 | TOKEN-02-01 | 원시 스케일: `font.size.*`, `font.weight.*`, `font.line-height.*`, `font.family.base`(Pretendard) | `tokens/typography.json` |
 | TOKEN-02-02 | 13종을 `typography.{display, headline-1, headline-1-semibold, headline-2, headline-3, body-1, body-2, body-2-regular, body-3, body-4, body-4-paragraph, body-5, text-1}.{size,weight,line-height}`로 정의하고 원시 스케일을 참조 | `grep -c -- '--boaz-typography-' dist/tokens.css` = 48(데스크톱 13종 + TOKEN-02-06 모바일 3종, 각 3개) |
 | TOKEN-02-03 | DTCG 복합 `typography` 타입은 쓰지 않음(Style Dictionary css 변환이 `font` 단축 문자열로 합치고 자간을 버림) | 토큰 파일에 `"$type": "typography"` 없음 |
-| TOKEN-02-04 | 크기·행간·spacing·radius 단위는 px. rem을 쓰지 않는 이유: 두 앱의 루트 글꼴 기준이 달라(frontend `html 62.5%`로 1rem = 10px, frontend_admin `html 14px`) 같은 rem 값이 다른 크기로 렌더됨. 브라우저 확대는 px에도 적용되므로 확대 기능은 유지됨. 이 결정을 README 사용 절에 명시 | `dist/tokens.css`의 size·line-height·spacing·radius 값이 모두 px |
+| TOKEN-02-04 | 크기·행간·spacing·radius 단위는 px. rem을 쓰지 않는 이유: 두 앱의 루트 글꼴 기준이 달라(frontend `html 62.5%`로 1rem = 10px, frontend_admin `html 14px`) 같은 rem 값이 다른 크기로 렌더됨(0017로 크기 토큰은 `home/`만 쓰고 관리자 콘솔은 쓰지 않음. px 결정은 그대로 둠). 브라우저 확대는 px에도 적용되므로 확대 기능은 유지됨. 이 결정을 README 사용 절에 명시 | `dist/tokens.css`의 size·line-height·spacing·radius 값이 모두 px |
 | TOKEN-02-05 | 코드 전용 17종(8·10·12·22·28·32·36·38·80px, 굵기 500 등)은 토큰에 넣지 않음. 앱 로컬 예외로 두고 화면을 고칠 때 토큰 스타일로 옮김 | 토큰에 데스크톱 13종 + 모바일 3종(TOKEN-02-06)만 존재 |
 | TOKEN-02-06 | 모바일 전용 3종: `typography.body-2-mobile`(16, 600), `typography.body-4-mobile`(15, 400), `typography.text-1-mobile`(12, 300). 나머지는 데스크톱과 같음. 근거: Figma 모바일 버튼·텍스트필드·카드 실측(7064:14053, 7578:14642, 7091:10966). 16/600 조합은 Figma 텍스트 스타일로 등록되어 있지 않지만 모바일 버튼에 일관되게 쓰임 | `dist/tokens.css`에 `-mobile` 토큰 3종 |
 
@@ -192,7 +192,7 @@
 | TOKEN-05-06 | 브랜드 색은 Figma `Primary-Purple`(보라). 로고의 파랑은 로고 파일 전용이라 토큰으로 두지 않음(Figma의 "블루계열(보아즈 공식 색상)" 메모는 무드보드 단계 레퍼런스 설명) | `color.bg.brand-solid`가 purple 100 참조 |
 
 - 시맨틱으로 만들지 않는 색(2026-10-11 결정, 2026-10-22 보강): 모달 보더 #CCCCCC(gray.200), 모달 설명 글자 #666666(gray.600), 모달 닫기 버튼 바탕 #E6E6E6(gray.100), 모달 신청 버튼 바탕 #000000(gray.1000), 태그 글자 #E6E6E6(gray.100), 선택 카드 보더 #666666(gray.600), 대상 카드 바탕 #333333(gray.800). 각각 한 컴포넌트에서만 쓰여 용도 이름을 정할 근거가 부족함. 해당 컴포넌트 명세(COMPONENT-07·08·13·15)에서 팔레트를 직접 참조하고, 두 번째 사용처가 생기면 시맨틱으로 올림. 올릴 때 이름은 AGENTS.md 규칙대로 기존 role 뒤에 `-inverse`를 붙임(후보 `stroke.weak-inverse` #CCCCCC, `fg.muted-inverse` #666666). 토큰 추가는 patch 릴리스
-- 시맨틱에서 참조하지 않는 팔레트: gray.950(Figma 화면에 사용처 없음), red.900(Error-bg-Red. 오류 바탕을 쓰는 화면이 없어 대비 근거가 없음), purple.200(Primary-subtle-Purple. 홈페이지 화면에 사용처가 없고 관리자 콘솔 강조색으로만 씀, ADOPT-05)
+- 시맨틱에서 참조하지 않는 팔레트: gray.950(Figma 화면에 사용처 없음), red.900(Error-bg-Red. 오류 바탕을 쓰는 화면이 없어 대비 근거가 없음), purple.200(Primary-subtle-Purple. 홈페이지 화면에 사용처가 없음)
 
 ### 대비표(WCAG 2.2 AA)
 
