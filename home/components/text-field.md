@@ -33,7 +33,7 @@ last_updated: 2026-12-26
 - 용도: 글자 입력. 기본 모양(underline)은 바탕 없이 아래쪽 1px 보더만 있는 지원서 입력 필드. 상자형(box)은 네 변 보더와 위에 고정된 라벨을 가진 입력 필드
 - 구성: variant 3종(single-line·paragraph·dropdown-trigger) × 모양 2종(underline 기본·box), 폭 3단계(full·half·third)
   - single-line·paragraph·dropdown-trigger는 입력 요소 종류, underline·box는 테두리·라벨 모양임. 둘을 함께 지정함(예: paragraph + box)
-  - box는 관리자 콘솔용으로 추가했으나(2026-10-30 결정), 결정 0017로 관리자 콘솔이 `home/` 컴포넌트를 쓰지 않으므로 #86에서 지움
+  - box: #86에서 지울 예정임. 관리자 콘솔은 `home/` 컴포넌트를 쓰지 않음(결정 0017). 2~11절의 box·관리자 덮어쓰기 관련 내용은 지울 때까지 참고용으로 둠
 - 라벨 방식
   - underline: 빈 필드에서는 라벨이 입력 자리(placeholder 위치)에 18px로 보임. focus 또는 값 입력 후 라벨이 위로 올라가 14px로 줄어듦(5절)
   - box: 라벨이 field 위에 항상 고정됨. 축소·이동 없음(5절)
@@ -68,7 +68,7 @@ last_updated: 2026-12-26
 | single-line | 이름·이메일·전화번호·학교명 등 한 줄 입력 | Figma 5152:8985, Figma 5946:10317, Figma 2007:3422, Figma 2007:3423 |
 | paragraph | 질문 답변 등 여러 줄 입력. counter 포함, 입력에 따라 높이가 늘어남 | Figma 2009:3439, Figma 2009:3440, Figma 2009:3441 |
 | dropdown-trigger | 생년월일·학년·졸업 시점 등 목록 선택. 필드 본체는 single-line과 같은 모양, 펼친 목록은 COMPONENT-03 | Figma 5395:3803, Figma 5393:950, Figma 5395:3848, Figma 5395:647 |
-| box(모양) | 관리자 콘솔 입력. 위 세 variant 어느 것과도 함께 씀. 네 변 보더 1px + 바탕 + 모서리, 라벨은 field 위 고정. underline(기본 모양)과 상태 색 규칙이 다름(4절) | Figma 없음(추정), 코드 `frontend_admin/src/pages/attendance-rules/ui/RulesPage.tsx`, 코드 `frontend_admin/src/pages/attendance-hosts/ui/HostsPage.tsx` |
+| box(모양) | #86에서 지울 예정(참고용). 관리자 콘솔 입력. 위 세 variant 어느 것과도 함께 씀. 네 변 보더 1px + 바탕 + 모서리, 라벨은 field 위 고정. underline(기본 모양)과 상태 색 규칙이 다름(4절) | Figma 없음(추정), 코드 `frontend_admin/src/pages/attendance-rules/ui/RulesPage.tsx`, 코드 `frontend_admin/src/pages/attendance-hosts/ui/HostsPage.tsx` |
 
 - 드롭다운 결합형 필드에 펼침 표시 아이콘(화살표) 없음. Figma 드롭다운 세트 9개(5395:3803·5395:3848·5393:950·5395:647·7604:13526·7885:15299·7885:15332·7885:15367 등)와 최신 지원 폼 화면 4곳(8801:6109·8801:6110·8801:6115·8801:6116) 모두 아이콘 없음. 열림은 `aria-expanded`와 목록 표시로 전달함(COMPONENT-03). 라이브 코드(`src/shared/components/dropdown/dropdown.tsx`)에도 없음(2026-10-22 값 규칙)
 - 폼 항목 추가 필드(Figma 5188:454, 2009:4216)는 COMPONENT-16에서 정의함
@@ -261,7 +261,7 @@ single-line·dropdown-trigger·paragraph 공통. label은 field 위 고정이라
 | frontend | `src/shared/components/textfield-with-counter/textfield-with-counter.tsx`, `src/shared/components/textfield/text-counter.tsx`, `src/shared/components/textfield/text-counter.css.ts` | paragraph·counter 대응. 사용처: `src/widgets/apply/ui/question-section/question-section.tsx` |
 | frontend | `src/shared/components/dropdown/dropdownField.tsx` | dropdown-trigger 대응. 값·목록은 COMPONENT-03 |
 | frontend 차이 | 위와 같음 | ADOPT-03-10에서 고침. 명세와 다른 점(라이브 값을 명세로 채택한 completed 색·글자·행간·간격·counter 형식·모바일 글자 항목은 2026-10-22 라이브 기준으로 정정하며 삭제)<br>- 한 줄 입력도 `<textarea>` + Enter 차단(`preventEnter`)<br>- 라벨 요소 없음, placeholder 속성만 사용(라벨 축소 동작 없음)<br>- hover 없음(명세는 Figma hover)<br>- invalid 바탕: `color-mix(red_100 10%, transparent)`. 검정 위에서 #190A0A와 같으나 토큰 아님<br>- 문단 상하 패딩 없음(명세 Figma `raw:10px`)<br>- counter `:focus` 지정은 span이라 동작하지 않음(명세 focus counter `color.fg.brand`)<br>- `aria-invalid`·`aria-describedby` 없음. 오류 문구는 화면 파일의 `FieldError`가 그림<br>- 전환 없음(명세는 Figma 0.15s) |
-| frontend_admin | 없음 | 관리자 콘솔은 이 명세를 쓰지 않음(playbook 결정 0017). box 모양은 #86에서 지움 |
+| frontend_admin | 없음 | 관리자 콘솔은 `home/` 컴포넌트를 쓰지 않음. 관리자용 값·컴포넌트는 frontend_admin에서 정하고 확정되면 design-system `admin/`으로 옮김(playbook 결정 0017). box 모양과 아래 `theme.css` 행은 #86에서 지움 |
 | frontend_admin `theme.css` 덮어쓰기 | `src/app/styles/theme.css` `:root` | #86에서 box와 함께 지움. 색(ADOPT-05-01·02·03 값)<br>- `--boaz-color-bg-canvas`: `var(--boaz-color-palette-gray-0)` (#FFFFFF)<br>- `--boaz-color-fg-default`: `var(--boaz-color-palette-gray-900)` (#1A1A1A)<br>- `--boaz-color-fg-muted`: `var(--boaz-color-palette-gray-600)` (#666666)<br>- `--boaz-color-stroke-neutral`: `var(--boaz-color-palette-gray-600)` (#666666, 입력칸 테두리)<br>- `--boaz-color-stroke-focus`: `var(--boaz-color-palette-purple-200)` (#6250C7)<br>- `--boaz-color-stroke-critical`·`--boaz-color-fg-critical`: `--destructive` 값 #C92A2D(Figma 밖 값)<br>- `--boaz-color-stroke-weak`: `var(--boaz-color-palette-gray-100)` (#E6E6E6), `--boaz-color-fg-disabled`: `var(--boaz-color-palette-gray-300)` (#B3B3B3)<br>크기(ADOPT-07 크기 단계)<br>- `--boaz-text-field-height`: 36px, 모달 폼은 그 자리 클래스로 40px<br>- `--boaz-text-field-padding-x`: 12px(`px-3`)<br>- `--boaz-text-field-font-size`: 14px, `--boaz-text-field-label-font-size`: 14px(ADOPT-06-07 관리자 기본 글자)<br>- `--boaz-text-field-label-gap`: 4px(`mb-1`)<br>- `--boaz-text-field-radius`: ADOPT-05-05에서 정한 입력 모서리 값<br>- 변수 목록은 COMPONENT-20 story 문서에 적음. 위 이름은 COMPONENT-20 구현에서 확정함 |
 | FE 이름 ↔ 명세 이름 | 위 파일 | `TextField` ↔ single-line. `TextFieldWithCounter` ↔ paragraph. `TextCounter` ↔ counter 슬롯. `DropdownField` ↔ dropdown-trigger. `isError` ↔ invalid. `isCompleted` ↔ completed. size는 코드에 없음(부모 레이아웃의 `width: 100%`·`flex: 1`로 정함) |
 

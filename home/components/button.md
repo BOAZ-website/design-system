@@ -294,7 +294,7 @@ rest는 상호작용이 없을 때의 모습임. focus-visible 칸은 rest 색�
 | 패키지 | `home/src/components/button/`(`Button.tsx`, `Button.module.css`, `Button.stories.tsx`) | story 제목 `Components/Button`. 배포 전(최신 태그 v0.1.1에 포함되지 않음). 아직 구현하지 않은 size: neutral-md-wide(`ButtonSize`에 없음) |
 | frontend | `src/shared/components/button/button.tsx`, `src/shared/components/button/button.css.ts` | 네이티브 `<button>` 사용<br>`preset="<variant>_<color>"` 11종. 앞 값 variant: wide, large, large-round, medium, medium-round, small-round, mini. 뒤 값 color: primary, outlined, white, glass<br>`hasIcon`: 아이콘 표시<br>`responsive`: 모바일 크기 적용(기본값 꺼짐)<br>사용 중 preset<br>- `wide_primary`: 지원서 제출·약관 동의 다음<br>- `small-round_primary`: 리크루팅 히어로·트랙 카드·FAQ 문의<br>- `small-round_outlined`: 지원서 임시저장<br>- `medium-round_primary`: 사전 알림 신청<br>- `medium_white`: 컨퍼런스 자세히 보기<br>`medium-icon_white`: 타입에만 있고 css·호출부 없음 |
 | frontend 차이 | 위와 같음 | 수정 예정(ADOPT-03). 명세와 다른 점(라이브 값을 명세로 채택한 항목은 적지 않음)<br>- 포커스: `:focus-visible` 없음, 전역 `outline: none`<br>- press: `:active` 없음<br>- disabled: glass 없음<br>- glass 바탕: 검정 그라데이션(명세는 Figma rgba 0.1. 탭바 glass 버튼은 라이브에 없음)<br>- glass hover: 단색 `rgba(208, 207, 249, 0.20)`(코드 `src/shared/components/button/button.css.ts:88`). 명세는 Figma 그라데이션 2겹(10절)<br>- text-link: `widgets/apply/ui/question-section/`의 `<div onClick>`<br>- pending: notice-form이 disabled + 라벨 교체("신청 중...")<br>- text-link 모바일: 누르는 영역 높이 16 → 위아래 `raw:4px` padding + 음수 margin으로 24(2026-10-23 결정, ADOPT-03-09) |
-| frontend_admin | 없음 | 관리자 콘솔은 이 명세를 쓰지 않음(playbook 결정 0017) |
+| frontend_admin | 없음 | 관리자 콘솔은 `home/` 컴포넌트를 쓰지 않음. 관리자용 값·컴포넌트는 frontend_admin에서 정하고 확정되면 design-system `admin/`으로 옮김(playbook 결정 0017) |
 | frontend destructive | 없음 | 홈페이지에 위험 동작 버튼 없음. 지원서 복수·부전공 행의 "삭제"(`src/widgets/apply/ui/personal-info-section.tsx`)는 제출 전 입력 행을 지우는 회색 글자 버튼이라 destructive 대상이 아님 |
 | FE 이름 ↔ 명세 이름 | `src/shared/components/button/button.tsx` | wide ↔ brand-wide(부모 폭 100%). large-white(large+white) ↔ neutral-lg 250×68. medium-white ↔ neutral-md(`hasIcon`으로 아이콘 표시). medium-icon_white ↔ neutral-md + 아이콘(타입에만 있음). medium-primary ↔ brand 사각(Figma 없음, 추정). large-round ↔ brand-pill-lg 250×56. medium-round ↔ brand-pill-md 191×54. small-round ↔ brand-small 131×42 / glass 154×44(`small-round_glass`). mini ↔ 명세에 없음(옛 검색 Tag 버튼, `home/components/tag.md` 3절 끝). small-round_outlined ↔ outlined |
 
@@ -354,4 +354,4 @@ rest는 상호작용이 없을 때의 모습임. focus-visible 칸은 rest 색�
 | 2026-10-22 | 7절 대비 알려진 미달 목록을 라이브 값 기준으로 정정함 | — |
 | 2026-10-22 | 9절 frontend 차이: 라이브 값을 명세로 채택한 항목을 목록에서 삭제함 | — |
 | 2026-10-22 | 10절 `raw:10px` 사각 버튼 radius를 라이브 값 기준으로 정정함 | — |
-| 2026-12-26 | 새 양식 적용: 쓰지 않는 경우, 문구, 패키지 행, 변경 이력. 관리자 콘솔 사용 설명 삭제(결정 0017) | #155 |
+| 2026-12-26 | 새 양식 적용: 쓰지 않는 경우, 문구, 패키지 행, 변경 이력. 본문의 정정 표시를 이 표로 옮김. 관리자 콘솔 값·덮어쓰기·ADOPT 참조를 destructive 근거와 3·4·5·7·8·9·10·11절에서 지움(결정 0017. 관리자 값은 `admin/` 명세를 만들 때 이 PR 이전 이력에서 가져옴) | #155, #164 |
