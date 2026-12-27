@@ -67,6 +67,10 @@ knowledge_base:
         applyTo: "**/*.md"
       - files: "BOAZ-website/engineering-playbook:conventions/doc-style.md"
         applyTo: "**/*.md"
+      - files: "BOAZ-website/engineering-playbook:products/design-system.md"
+        applyTo: "**"
+      - files: "BOAZ-website/engineering-playbook:contracts/design-system-versioning.md"
+        applyTo: "**"
   web_search:
     enabled: true
   learnings:
