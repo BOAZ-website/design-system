@@ -11,6 +11,7 @@ reviews:
     - **주요 변경 내용**: (bullet list, tokens / components / patterns / build 기준)
     - **영향 범위**: 토큰 추가 / 토큰 값 변경 / 토큰 이름 삭제·변경(breaking) / 소비 앱(frontend·frontend_admin) 영향 여부
   review_status: true
+  review_details: true         # 리뷰마다 실제로 읽은 지침 목록을 보여 줌
   collapse_walkthrough: true
   assess_linked_issues: true
   related_issues: false
@@ -55,6 +56,17 @@ chat:
 
 knowledge_base:
   opt_out: false
+  # AGENTS.md는 기본으로 읽음. playbook 규칙은 위치만 적어서는 읽지 않으므로 필요한 문서를 직접 지정함(playbook 기본 브랜치에서 읽음)
+  # 규칙 문서에는 대상 파일이 적혀 있지 않아 applyTo를 빼면 적용되지 않음
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - files: "BOAZ-website/engineering-playbook:conventions/ai-usage.md"
+        applyTo: "**"
+      - files: "BOAZ-website/engineering-playbook:conventions/doc-writing.md"
+        applyTo: "**/*.md"
+      - files: "BOAZ-website/engineering-playbook:conventions/doc-style.md"
+        applyTo: "**/*.md"
   web_search:
     enabled: true
   learnings:
